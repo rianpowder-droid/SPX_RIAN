@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,30 +8,32 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Chart.js CDN -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <!-- Google Fonts: Inter -->
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
           },
           colors: {
             shopee: {
-              50: '#fff5f2',
-              100: '#ffe6df',
-              200: '#ffcabd',
-              300: '#ffa48f',
-              400: '#ff7152',
-              500: '#ee4d2d',
-              600: '#d73211',
-              700: '#b4250a',
-              800: '#94210c',
-              900: '#7b2110',
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              300: '#a5b4fc',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
             }
           }
         }
@@ -40,73 +42,156 @@
   </script>
 
   <style>
-    /* Custom subtle scrollbars for wide spreadsheet table */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Smooth Ambient Dark Glow Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(26px, -20px) scale(1.06); }
+      66% { transform: translate(-18px, 16px) scale(0.96); }
+    }
+    @keyframes floatDelayed {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-24px, -22px) scale(1.07); }
+    }
+    @keyframes shimmerGradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes smoothReveal {
+      0% { opacity: 0; transform: translateY(16px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .animate-blob-1 {
+      animation: floatSlow 16s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
+    .animate-blob-2 {
+      animation: floatDelayed 20s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
+    .animated-gradient-banner {
+      background: linear-gradient(120deg, #4f46e5, #7c3aed, #0284c7, #0d9488);
+      background-size: 260% 260%;
+      animation: shimmerGradient 10s ease infinite;
+    }
+    .tab-panel {
+      animation: smoothReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .stagger-card {
+      opacity: 0;
+      animation: smoothReveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .stagger-1 { animation-delay: 0.05s; }
+    .stagger-2 { animation-delay: 0.12s; }
+    .stagger-3 { animation-delay: 0.19s; }
+    .stagger-4 { animation-delay: 0.26s; }
+
+    /* Smooth Interactive Card Hover for Dark Theme */
+    .hover-lift {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease, background-color 0.35s ease;
+    }
+    .hover-lift:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 36px -12px rgba(99, 102, 241, 0.28), 0 6px 16px -4px rgba(0, 0, 0, 0.65);
+      border-color: rgba(129, 140, 248, 0.45);
+    }
+
+    /* Smooth Likert Pill Transition */
+    .likert-pill {
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .likert-pill:hover {
+      transform: translateY(-2px) scale(1.02);
+    }
+    .likert-pill:active {
+      transform: scale(0.96);
+    }
+
+    /* Smooth Section Locking Transition */
+    .smooth-collapse {
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), max-height 0.5s ease;
+    }
+
+    /* Dark Custom Scrollbar */
     .custom-scrollbar::-webkit-scrollbar {
       height: 8px;
       width: 8px;
     }
     .custom-scrollbar::-webkit-scrollbar-track {
-      background: #f1f5f9;
+      background: #141418;
       border-radius: 6px;
     }
     .custom-scrollbar::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
+      background: #2e2e38;
       border-radius: 6px;
     }
     .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
-    }
-    /* Smooth fade transitions */
-    .tab-panel {
-      animation: fadeIn 0.2s ease-in-out;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+      background: #6366f1;
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+<body class="bg-[#09090b] text-zinc-100 font-sans antialiased min-h-screen flex flex-col relative overflow-x-hidden selection:bg-shopee-500 selection:text-white">
+
+  <!-- Decorative Ambient Dark Glows & Subtle Grid -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+    <div class="absolute inset-0 bg-[radial-gradient(#27272a_1px,transparent_1px)] [background-size:28px_28px] opacity-25"></div>
+    <div class="animate-blob-1 absolute -top-32 -left-24 w-[28rem] h-[28rem] rounded-full bg-indigo-500/15 blur-[110px]"></div>
+    <div class="animate-blob-2 absolute top-1/3 -right-32 w-[30rem] h-[30rem] rounded-full bg-cyan-500/12 blur-[120px]"></div>
+    <div class="animate-blob-1 absolute -bottom-36 left-1/3 w-[26rem] h-[26rem] rounded-full bg-violet-600/15 blur-[110px]"></div>
+  </div>
 
   <!-- Toast Notification Container -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 pointer-events-none"></div>
 
-  <!-- Top Navigation Header -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+  <!-- Top Navigation Header (Dark Glassmorphism) -->
+  <header class="bg-[#0f0f13]/85 backdrop-blur-xl border-b border-zinc-800/90 sticky top-0 z-30 shadow-lg shadow-black/40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3.5 gap-3">
-        <!-- Brand -->
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-shopee-500 to-shopee-600 flex items-center justify-center text-white shadow-md shadow-shopee-500/20 shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-              <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
-              <line x1="12" y1="22.08" x2="12" y2="12"/>
+        <!-- Brand & Group Badge -->
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-2xl animated-gradient-banner flex items-center justify-center text-white shadow-lg shadow-indigo-500/25 shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
             </svg>
           </div>
           <div>
-            <div class="flex items-center gap-2">
-              <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Kuesioner & Data SPX</h1>
-              <span id="header-count-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-shopee-100 text-shopee-700">
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="font-display text-base sm:text-lg font-extrabold text-white tracking-tight leading-tight">
+                Kuesioner & Analisis SPX
+              </h1>
+              <span id="header-count-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/35">
+                <span class="relative flex h-2 w-2">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
+                </span>
                 144 Responden
               </span>
             </div>
-            <p class="text-xs text-slate-500">Dibuat oleh Kelompok 1 LPI 3D Pagi • Survei Layanan Shopee Express</p>
+            <div class="flex items-center gap-2 mt-1">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-cyan-300 bg-zinc-900 px-2.5 py-0.5 rounded-md border border-zinc-700/80">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3 text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                Kelompok 1 • LPI 3D Pagi
+              </span>
+              <span class="text-[11px] text-zinc-400 hidden sm:inline">• Survei Kualitas Layanan Shopee Express</span>
+            </div>
           </div>
         </div>
 
         <!-- Navigation Tabs -->
-        <nav class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0" aria-label="Tabs">
-          <button onclick="switchTab('form')" id="tab-btn-form" class="tab-btn active-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-shopee-500 text-white shadow-sm">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        <nav class="flex items-center gap-1.5 bg-zinc-900/90 p-1.5 rounded-2xl border border-zinc-800 overflow-x-auto" aria-label="Tabs">
+          <button onclick="switchTab('form')" id="tab-btn-form" class="tab-btn active-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-300 bg-shopee-500 text-white shadow-lg shadow-shopee-500/25">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
             Formulir Kuesioner
           </button>
-          <button onclick="switchTab('dashboard')" id="tab-btn-dashboard" class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <button onclick="switchTab('dashboard')" id="tab-btn-dashboard" class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-300 text-zinc-400 hover:text-white hover:bg-zinc-800/80">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
             Ringkasan & Grafik
           </button>
-          <button onclick="switchTab('data')" id="tab-btn-data" class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18"/></svg>
+          <button onclick="switchTab('data')" id="tab-btn-data" class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-300 text-zinc-400 hover:text-white hover:bg-zinc-800/80">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18"/></svg>
             Data Responden
           </button>
         </nav>
@@ -118,140 +203,124 @@
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
     <!-- ===================================================================== -->
-    <!-- TAB 1: DASHBOARD & GRAFIK STATISTIK                                   -->
+    <!-- TAB 1: RINGKASAN & GRAFIK STATISTIK                                   -->
     <!-- ===================================================================== -->
     <section id="panel-dashboard" class="tab-panel hidden space-y-6">
-      <!-- KPI Cards -->
+      <!-- KPI Summary Cards -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Responden</span>
-            <span class="p-2 rounded-xl bg-shopee-50 text-shopee-500">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            </span>
+        <div class="stagger-card stagger-1 hover-lift bg-zinc-900/90 rounded-2xl p-5 border border-zinc-800 shadow-lg relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-20 h-20 bg-emerald-500/10 rounded-bl-full -mr-4 -mt-4"></div>
+          <p class="text-xs font-bold uppercase tracking-wider text-zinc-400">Total Responden</p>
+          <div class="mt-2 flex items-baseline justify-between relative">
+            <h3 id="kpi-total" class="font-display text-3xl font-extrabold text-white">144</h3>
+            <span class="text-xs font-bold text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">Lolos Saringan</span>
           </div>
-          <div class="mt-3 flex items-baseline gap-2">
-            <h2 id="kpi-total" class="text-3xl font-extrabold text-slate-900">144</h2>
-            <span class="text-xs font-medium text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">100% Valid</span>
-          </div>
-          <p class="text-xs text-slate-500 mt-1">Otomatis terupdate saat ditambah/dihapus</p>
+          <p class="text-xs text-zinc-400 mt-1.5">Minimal 5 paket SPX dalam 3 bulan</p>
         </div>
 
-        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Rata-Rata Skor Likert</span>
-            <span class="p-2 rounded-xl bg-amber-50 text-amber-500">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            </span>
+        <div class="stagger-card stagger-2 hover-lift bg-zinc-900/90 rounded-2xl p-5 border border-zinc-800 shadow-lg relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-20 h-20 bg-shopee-500/10 rounded-bl-full -mr-4 -mt-4"></div>
+          <p class="text-xs font-bold uppercase tracking-wider text-zinc-400">Rata-Rata Skor Global</p>
+          <div class="mt-2 flex items-baseline justify-between relative">
+            <h3 id="kpi-mean" class="font-display text-3xl font-extrabold text-shopee-400">0.00</h3>
+            <span class="text-xs font-semibold text-zinc-300 bg-zinc-800 px-2 py-0.5 rounded-full">skala 5.00</span>
           </div>
-          <div class="mt-3 flex items-baseline gap-2">
-            <h2 id="kpi-mean" class="text-3xl font-extrabold text-slate-900">3.79</h2>
-            <span class="text-xs font-medium text-slate-500">/ 5.00 skala</span>
-          </div>
-          <p class="text-xs text-slate-500 mt-1">Rata-rata dari seluruh 24 item pernyataan</p>
+          <p class="text-xs text-zinc-400 mt-1.5">Seluruh 24 indikator (DT1–CL4)</p>
         </div>
 
-        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Dimensi Tertinggi</span>
-            <span class="p-2 rounded-xl bg-blue-50 text-blue-600">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-            </span>
+        <div class="stagger-card stagger-3 hover-lift bg-zinc-900/90 rounded-2xl p-5 border border-zinc-800 shadow-lg relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-20 h-20 bg-amber-500/10 rounded-bl-full -mr-4 -mt-4"></div>
+          <p class="text-xs font-bold uppercase tracking-wider text-zinc-400">Dimensi Tertinggi</p>
+          <div class="mt-2 flex items-baseline justify-between gap-2 relative">
+            <h3 id="kpi-top-dim" class="font-display text-lg font-extrabold text-white truncate">-</h3>
+            <span id="kpi-top-dim-score" class="text-sm font-extrabold text-shopee-300 bg-shopee-500/15 border border-shopee-500/30 px-2 py-0.5 rounded-lg shrink-0">0.00</span>
           </div>
-          <div class="mt-3 flex items-baseline gap-2">
-            <h2 id="kpi-top-dim" class="text-xl font-extrabold text-slate-900 truncate">Biaya Kirim</h2>
-            <span id="kpi-top-dim-score" class="text-sm font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">3.86</span>
-          </div>
-          <p class="text-xs text-slate-500 mt-1">Variabel dengan penilaian paling positif</p>
+          <p class="text-xs text-zinc-400 mt-1.5">Penilaian rata-rata terbaik</p>
         </div>
 
-        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Tingkat Kepuasan (CS)</span>
-            <span class="p-2 rounded-xl bg-emerald-50 text-emerald-600">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-            </span>
+        <div class="stagger-card stagger-4 hover-lift bg-zinc-900/90 rounded-2xl p-5 border border-zinc-800 shadow-lg relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-20 h-20 bg-blue-500/10 rounded-bl-full -mr-4 -mt-4"></div>
+          <p class="text-xs font-bold uppercase tracking-wider text-zinc-400">Tingkat Kepuasan (≥ 4)</p>
+          <div class="mt-2 flex items-baseline justify-between relative">
+            <h3 id="kpi-satisfied" class="font-display text-3xl font-extrabold text-emerald-400">0%</h3>
+            <span class="text-xs font-semibold text-zinc-400">Setuju & SS</span>
           </div>
-          <div class="mt-3 flex items-baseline gap-2">
-            <h2 id="kpi-satisfied" class="text-3xl font-extrabold text-slate-900">71.5%</h2>
-            <span class="text-xs font-medium text-emerald-600">Skor CS ≥ 4.0</span>
-          </div>
-          <p class="text-xs text-slate-500 mt-1">Responden kategori Puas & Sangat Puas</p>
+          <p class="text-xs text-zinc-400 mt-1.5">Berdasarkan dimensi Kepuasan (CS)</p>
         </div>
       </div>
 
-      <!-- Main Charts Row -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Bar Chart: Mean per Dimension -->
-        <div class="lg:col-span-2 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-2">
+      <!-- Charts Row 1: Dimensions Mean & Item Distribution -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 hover-lift bg-zinc-900/90 rounded-2xl p-5 border border-zinc-800 shadow-lg">
+          <div class="flex items-center justify-between mb-4">
             <div>
-              <h3 class="text-base font-bold text-slate-900">Rata-Rata Skor per Dimensi Variabel</h3>
-              <p class="text-xs text-slate-500">Perbandingan skor rata-rata 6 variabel penelitian (Skala 1–5)</p>
+              <h3 class="font-display text-base font-extrabold text-white">Rata-Rata Skor per Variabel / Dimensi</h3>
+              <p class="text-xs text-zinc-400">Perbandingan mean antar 6 konstruk penelitian (skala 1–5)</p>
             </div>
-            <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 self-start">Live Sync</span>
+            <span class="px-2.5 py-1 rounded-lg bg-zinc-800 border border-zinc-700 text-[11px] font-bold text-shopee-300">Real-Time</span>
           </div>
-          <div class="relative h-72 w-full">
+          <div class="h-72">
             <canvas id="chart-dimensions"></canvas>
           </div>
         </div>
 
-        <!-- Item Distribution Selector Chart -->
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col">
-          <div class="mb-3">
-            <h3 class="text-base font-bold text-slate-900">Sebaran Jawaban per Item</h3>
-            <p class="text-xs text-slate-500 mb-3">Pilih kode pernyataan untuk melihat frekuensi skala 1–5</p>
-            <select id="item-selector" onchange="renderItemChart()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-800 focus:border-shopee-500 focus:ring-2 focus:ring-shopee-500/20 outline-none">
+        <div class="lg:col-span-5 hover-lift bg-zinc-900/90 rounded-2xl p-5 border border-zinc-800 shadow-lg flex flex-col">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="font-display text-base font-extrabold text-white">Distribusi Jawaban per Item</h3>
+              <p class="text-xs text-zinc-400">Frekuensi skala 1 sampai 5</p>
+            </div>
+            <select id="item-selector" onchange="renderItemChart()" class="text-xs font-semibold rounded-xl border border-zinc-700 px-3 py-2 bg-zinc-800 text-zinc-100 focus:outline-none focus:border-shopee-500 transition">
               <!-- Populated by JS -->
             </select>
           </div>
-          <p id="selected-item-text" class="text-xs italic text-slate-600 bg-shopee-50/70 border border-shopee-100 rounded-xl p-2.5 mb-3">
+          <p id="selected-item-text" class="text-xs text-shopee-200 bg-shopee-500/10 border border-shopee-500/25 rounded-xl p-3 mb-3 italic font-medium">
             "Paket saya tiba sesuai estimasi waktu yang diberikan."
           </p>
-          <div class="relative flex-1 min-h-[200px] w-full">
+          <div class="flex-1 min-h-[200px]">
             <canvas id="chart-item-dist"></canvas>
           </div>
         </div>
       </div>
 
-      <!-- Demographic Charts Row -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-          <h3 class="text-sm font-bold text-slate-900 mb-1">Jenis Kelamin (JK)</h3>
-          <p class="text-xs text-slate-500 mb-3">Proporsi responden laki-laki & perempuan</p>
-          <div class="relative h-52 w-full">
+      <!-- Charts Row 2: Demographics -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="hover-lift bg-zinc-900/90 rounded-2xl p-5 border border-zinc-800 shadow-lg">
+          <h3 class="font-display text-sm font-extrabold text-white mb-1">Jenis Kelamin (JK)</h3>
+          <p class="text-xs text-zinc-400 mb-3">Proporsi responden Laki-laki vs Perempuan</p>
+          <div class="h-52">
             <canvas id="chart-jk"></canvas>
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-          <h3 class="text-sm font-bold text-slate-900 mb-1">Kelompok Usia</h3>
-          <p class="text-xs text-slate-500 mb-3">Distribusi rentang usia responden</p>
-          <div class="relative h-52 w-full">
+        <div class="hover-lift bg-zinc-900/90 rounded-2xl p-5 border border-zinc-800 shadow-lg">
+          <h3 class="font-display text-sm font-extrabold text-white mb-1">Kelompok Usia</h3>
+          <p class="text-xs text-zinc-400 mb-3">Sebaran rentang usia responden</p>
+          <div class="h-52">
             <canvas id="chart-usia"></canvas>
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-          <h3 class="text-sm font-bold text-slate-900 mb-1">Pekerjaan Responden</h3>
-          <p class="text-xs text-slate-500 mb-3">Latar belakang profesi responden</p>
-          <div class="relative h-52 w-full">
+        <div class="hover-lift bg-zinc-900/90 rounded-2xl p-5 border border-zinc-800 shadow-lg">
+          <h3 class="font-display text-sm font-extrabold text-white mb-1">Pekerjaan</h3>
+          <p class="text-xs text-zinc-400 mb-3">Latar belakang profesi responden</p>
+          <div class="h-52">
             <canvas id="chart-pekerjaan"></canvas>
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-          <h3 class="text-sm font-bold text-slate-900 mb-1">Pengeluaran per Bulan</h3>
-          <p class="text-xs text-slate-500 mb-3">Kategori pengeluaran bulanan</p>
-          <div class="relative h-52 w-full">
+        <div class="hover-lift bg-zinc-900/90 rounded-2xl p-5 border border-zinc-800 shadow-lg md:col-span-1 lg:col-span-1">
+          <h3 class="font-display text-sm font-extrabold text-white mb-1">Pengeluaran per Bulan</h3>
+          <p class="text-xs text-zinc-400 mb-3">Kategori pengeluaran bulanan</p>
+          <div class="h-52">
             <canvas id="chart-pengeluaran"></canvas>
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm sm:col-span-2">
-          <h3 class="text-sm font-bold text-slate-900 mb-1">Frekuensi Paket SPX (3 Bulan Terakhir)</h3>
-          <p class="text-xs text-slate-500 mb-3">Intensitas penerimaan paket melalui Shopee Express</p>
-          <div class="relative h-52 w-full">
+        <div class="hover-lift bg-zinc-900/90 rounded-2xl p-5 border border-zinc-800 shadow-lg md:col-span-1 lg:col-span-2">
+          <h3 class="font-display text-sm font-extrabold text-white mb-1">Frekuensi Paket SPX (3 Bulan Terakhir)</h3>
+          <p class="text-xs text-zinc-400 mb-3">Intensitas penerimaan paket Shopee Express</p>
+          <div class="h-52">
             <canvas id="chart-frekuensi"></canvas>
           </div>
         </div>
@@ -259,50 +328,51 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 2: KELOLA & EDIT DATA RESPONDEN (SPREADSHEET + FULL MODAL EDIT)   -->
+    <!-- TAB 2: DATA RESPONDEN                                                 -->
     <!-- ===================================================================== -->
     <section id="panel-data" class="tab-panel hidden space-y-4">
       <!-- Action Toolbar -->
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-4">
+      <div class="bg-zinc-900/90 rounded-2xl p-4 sm:p-5 border border-zinc-800 shadow-lg space-y-4">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div>
-            <h2 class="text-lg font-bold text-slate-900">Data & Editor Jawaban Responden</h2>
-            <p class="text-xs text-slate-500">Klik langsung pada sel angka untuk mengedit cepat, atau klik tombol <strong>Edit Form</strong> untuk mengubah seluruh jawaban secara visual.</p>
+            <h2 class="font-display text-lg font-extrabold text-white">Data Jawaban Responden</h2>
+            <p class="text-xs text-zinc-400">Daftar lengkap responden beserta akun Gmail dan rincian skor kuesioner Shopee Express (SPX).</p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <button onclick="exportCSV('code')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold shadow-sm transition">
+            <button onclick="exportCSV('code')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-shopee-500 hover:bg-shopee-600 text-white text-xs font-bold shadow-md shadow-shopee-500/20 transition active:scale-95">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               Export CSV (Angka)
             </button>
-            <button onclick="exportCSV('label')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
+            <button onclick="exportCSV('label')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-zinc-700 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-bold transition active:scale-95">
               Export CSV (Label)
             </button>
-            <button onclick="reNumberRespondents()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition" title="Urutkan ulang nomor 1 sampai N">
+            <button onclick="reNumberRespondents()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-zinc-700 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-bold transition active:scale-95" title="Urutkan ulang nomor 1 sampai N">
               Urutkan Nomor
             </button>
-            <button onclick="openResetConfirmModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition">
+            <button onclick="openResetConfirmModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-rose-500/40 bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-bold transition active:scale-95">
               Reset Awal (144)
             </button>
           </div>
         </div>
 
         <!-- Filters & Display Mode -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-2 border-t border-slate-100">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-3 border-t border-zinc-800">
           <div>
-            <label class="block text-[11px] font-semibold text-slate-500 mb-1">Cari No. Responden</label>
-            <input type="text" id="filter-search" oninput="renderTable()" placeholder="Contoh: 1, 25, 144..." class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs focus:border-shopee-500 outline-none" />
+            <label class="block text-[11px] font-bold text-zinc-400 mb-1">Cari No. / Gmail</label>
+            <input type="text" id="filter-search" oninput="renderTable()" placeholder="No. atau nama@gmail.com..." class="w-full rounded-xl border border-zinc-700 bg-zinc-950 text-zinc-100 placeholder-zinc-500 px-3 py-1.5 text-xs focus:border-shopee-500 focus:ring-2 focus:ring-shopee-500/20 outline-none transition" />
           </div>
           <div>
-            <label class="block text-[11px] font-semibold text-slate-500 mb-1">Filter Jenis Kelamin</label>
-            <select id="filter-jk" onchange="renderTable()" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs bg-white focus:border-shopee-500 outline-none">
+            <label class="block text-[11px] font-bold text-zinc-400 mb-1">Filter Jenis Kelamin</label>
+            <select id="filter-jk" onchange="renderTable()" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 text-zinc-100 px-3 py-1.5 text-xs focus:border-shopee-500 outline-none transition">
               <option value="">Semua JK</option>
               <option value="1">1 - Laki-laki</option>
               <option value="2">2 - Perempuan</option>
             </select>
           </div>
           <div>
-            <label class="block text-[11px] font-semibold text-slate-500 mb-1">Filter Usia</label>
-            <select id="filter-usia" onchange="renderTable()" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs bg-white focus:border-shopee-500 outline-none">
+            <label class="block text-[11px] font-bold text-zinc-400 mb-1">Filter Usia</label>
+            <select id="filter-usia" onchange="renderTable()" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 text-zinc-100 px-3 py-1.5 text-xs focus:border-shopee-500 outline-none transition">
               <option value="">Semua Usia</option>
               <option value="1">1 - 17-22 tahun</option>
               <option value="2">2 - 23-28 tahun</option>
@@ -311,8 +381,8 @@
             </select>
           </div>
           <div>
-            <label class="block text-[11px] font-semibold text-slate-500 mb-1">Filter Pekerjaan</label>
-            <select id="filter-pekerjaan" onchange="renderTable()" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs bg-white focus:border-shopee-500 outline-none">
+            <label class="block text-[11px] font-bold text-zinc-400 mb-1">Filter Pekerjaan</label>
+            <select id="filter-pekerjaan" onchange="renderTable()" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 text-zinc-100 px-3 py-1.5 text-xs focus:border-shopee-500 outline-none transition">
               <option value="">Semua Pekerjaan</option>
               <option value="1">1 - Pegawai swasta</option>
               <option value="2">2 - Mahasiswa</option>
@@ -322,12 +392,12 @@
             </select>
           </div>
           <div>
-            <label class="block text-[11px] font-semibold text-slate-500 mb-1">Mode Tampilan Sel</label>
-            <div class="flex rounded-xl bg-slate-100 p-1">
-              <button onclick="setViewMode('code')" id="view-mode-code" class="flex-1 py-1 text-xs font-semibold rounded-lg bg-white text-shopee-600 shadow-sm transition">
+            <label class="block text-[11px] font-bold text-zinc-400 mb-1">Mode Tampilan Sel</label>
+            <div class="flex rounded-xl bg-zinc-950 border border-zinc-800 p-1">
+              <button onclick="setViewMode('code')" id="view-mode-code" class="flex-1 py-1 text-xs font-bold rounded-lg bg-shopee-500 text-white shadow-sm transition">
                 Kode Angka
               </button>
-              <button onclick="setViewMode('label')" id="view-mode-label" class="flex-1 py-1 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition">
+              <button onclick="setViewMode('label')" id="view-mode-label" class="flex-1 py-1 text-xs font-bold rounded-lg text-zinc-400 hover:text-white transition">
                 Teks Label
               </button>
             </div>
@@ -336,23 +406,23 @@
       </div>
 
       <!-- Data Table Container -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="bg-zinc-900/90 rounded-2xl border border-zinc-800 shadow-lg overflow-hidden">
         <div class="overflow-x-auto custom-scrollbar max-h-[65vh]">
           <table class="w-full text-left border-collapse text-xs">
-            <thead class="bg-slate-800 text-white sticky top-0 z-20">
+            <thead class="bg-black text-zinc-200 sticky top-0 z-20 border-b border-zinc-800">
               <tr id="table-head-row">
                 <!-- Populated by JS -->
               </tr>
             </thead>
-            <tbody id="table-body" class="divide-y divide-slate-200">
+            <tbody id="table-body" class="divide-y divide-zinc-800/80">
               <!-- Populated by JS -->
             </tbody>
           </table>
         </div>
-        <div class="bg-slate-50 px-4 py-3 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600">
-          <div id="table-info-text">Menampilkan 144 dari 144 responden</div>
+        <div class="bg-zinc-950 px-4 py-3 border-t border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-zinc-400">
+          <div id="table-info-text" class="font-medium">Menampilkan 144 dari 144 responden</div>
           <div class="flex items-center gap-3">
-            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-shopee-500"></span> Klik sel angka untuk ubah langsung</span>
+            <span class="inline-flex items-center gap-1.5 font-medium"><span class="w-2.5 h-2.5 rounded-full bg-shopee-500 animate-pulse"></span> Klik sel untuk menyesuaikan nilai</span>
           </div>
         </div>
       </div>
@@ -362,145 +432,190 @@
     <!-- TAB 3: FORMULIR KUESIONER PUBLIK                                      -->
     <!-- ===================================================================== -->
     <section id="panel-form" class="tab-panel max-w-3xl mx-auto space-y-6">
-      <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
-        <div class="h-3 bg-gradient-to-r from-shopee-500 via-orange-500 to-amber-500"></div>
-        <div class="p-6 sm:p-8">
-          <div class="flex flex-wrap items-center gap-2 mb-3">
-            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-shopee-50 text-shopee-600">Kuesioner Penelitian</span>
-            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">Nomor Responden Berikutnya: #<span id="public-form-next-no">145</span></span>
+      <!-- Hero Banner Card with Group 1 LPI 3D Pagi Signature -->
+      <div class="bg-zinc-900/95 rounded-3xl overflow-hidden border border-zinc-800 shadow-2xl shadow-black/60">
+        <div class="animated-gradient-banner px-6 sm:px-8 py-5 text-white relative overflow-hidden">
+          <div class="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-white/10 blur-xl pointer-events-none"></div>
+          <div class="absolute right-12 -bottom-10 w-28 h-28 rounded-full bg-cyan-300/20 blur-lg pointer-events-none"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 relative z-10">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/30 backdrop-blur-md border border-white/25 text-xs font-extrabold tracking-wide shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-cyan-300 animate-ping"></span>
+              <span>KELOMPOK 1 • LPI 3D PAGI</span>
+            </div>
+            <p class="text-xs text-white/95 font-semibold">Responden Berikutnya: <span class="px-2.5 py-0.5 rounded-md bg-black/30 text-cyan-200 font-extrabold">#<span id="public-form-next-no">145</span></span></p>
           </div>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Kuesioner Kualitas Layanan dan Loyalitas Pelanggan Shopee Express (SPX)</h2>
-          <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-4">
+          <h2 class="font-display text-xl sm:text-2xl font-extrabold text-white leading-snug">
+            Kuesioner Kualitas Layanan dan Loyalitas Pelanggan Shopee Express (SPX)
+          </h2>
+          <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
             Yth. Bapak/Ibu/Saudara/i Responden,<br />
-            Kuesioner ini disusun oleh <strong>Kelompok 1 LPI 3D Pagi</strong> untuk mengevaluasi pengalaman layanan pengiriman <strong>Shopee Express (SPX)</strong>. Seluruh jawaban bersifat rahasia dan digunakan hanya untuk keperluan akademik.
+            Kuesioner ini disusun oleh <strong class="text-indigo-400 font-bold">Kelompok 1 LPI 3D Pagi</strong> untuk mengevaluasi pengalaman layanan pengiriman <strong>Shopee Express (SPX)</strong>. Seluruh jawaban bersifat rahasia dan digunakan hanya untuk keperluan akademik.
           </p>
         </div>
       </div>
 
       <!-- Success State -->
-      <div id="public-form-success" class="hidden bg-white rounded-2xl p-8 border border-emerald-200 shadow-sm text-center space-y-4">
-        <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      <div id="public-form-success" class="hidden bg-zinc-900/95 rounded-3xl p-8 border border-emerald-500/40 shadow-2xl text-center space-y-4 tab-panel">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-400 to-emerald-600 text-white flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/30">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"/></svg>
         </div>
-        <h3 class="text-lg font-bold text-slate-900">Terima Kasih! Jawaban Anda Telah Tersimpan</h3>
-        <p id="public-success-detail" class="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">
+        <h3 class="font-display text-xl font-extrabold text-white">Terima Kasih! Jawaban Anda Telah Tersimpan</h3>
+        <p id="public-success-detail" class="text-xs sm:text-sm text-zinc-300 max-w-md mx-auto leading-relaxed">
           Data responden baru telah ditambahkan dan seluruh angka rata-rata serta grafik telah diperbarui secara otomatis.
         </p>
         <div class="flex flex-wrap justify-center gap-3 pt-2">
-          <button onclick="resetPublicForm()" class="px-4 py-2 rounded-xl bg-shopee-500 hover:bg-shopee-600 text-white text-xs font-semibold transition">
+          <button onclick="resetPublicForm()" class="px-5 py-2.5 rounded-xl bg-shopee-500 hover:bg-shopee-600 text-white text-xs font-bold shadow-md shadow-shopee-500/25 transition active:scale-95">
             Isi Kuesioner Lagi
           </button>
-          <button onclick="switchTab('dashboard')" class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
+          <button onclick="switchTab('dashboard')" class="px-5 py-2.5 rounded-xl border border-zinc-700 bg-zinc-800 hover:bg-zinc-700 text-zinc-100 text-xs font-bold transition active:scale-95">
             Lihat Ringkasan & Grafik
           </button>
-          <button onclick="switchTab('data')" class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
+          <button onclick="switchTab('data')" class="px-5 py-2.5 rounded-xl border border-zinc-700 bg-zinc-800 hover:bg-zinc-700 text-zinc-100 text-xs font-bold transition active:scale-95">
             Lihat Tabel Data
           </button>
         </div>
       </div>
 
-      <!-- Screened Out State -->
-      <div id="public-form-screened-out" class="hidden bg-white rounded-2xl p-8 border border-amber-200 shadow-sm text-center space-y-4">
-        <div class="w-14 h-14 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <!-- Screened Out Stop Banner (Stops questionnaire immediately if screening fails) -->
+      <div id="public-form-screened-out" class="hidden bg-zinc-900/95 rounded-3xl p-8 border border-rose-500/40 shadow-2xl text-center space-y-4 tab-panel">
+        <div class="w-16 h-16 rounded-2xl bg-rose-500/15 border border-rose-500/30 text-rose-400 flex items-center justify-center mx-auto">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
         </div>
-        <h3 class="text-lg font-bold text-slate-900">Mohon Maaf, Kriteria Responden Belum Terpenuhi</h3>
-        <p class="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">
-          Kuesioner ini dikhususkan bagi pengguna yang pernah berbelanja di Shopee dan menerima minimal 5 paket melalui Shopee Express (SPX) dalam 3 bulan terakhir.
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-bold">
+          Pengisian Kuesioner Berhenti di Tahap Saringan
+        </div>
+        <h3 class="font-display text-lg sm:text-xl font-extrabold text-white">Terima Kasih atas Partisipasi Anda</h3>
+        <p id="screened-out-reason" class="text-xs sm:text-sm text-zinc-300 max-w-lg mx-auto leading-relaxed">
+          Kuesioner ini dikhususkan bagi pengguna yang pernah berbelanja di Shopee dan menerima minimal 5 paket lewat Shopee Express (SPX) dalam 3 bulan terakhir. Karena kriteria tersebut belum terpenuhi, pengisian kuesioner berhenti sampai di sini.
         </p>
-        <button onclick="resetPublicForm()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition">
-          Ulangi Pengisian
-        </button>
+        <div class="pt-2">
+          <button onclick="resetPublicForm()" class="px-5 py-2.5 rounded-xl bg-shopee-500 hover:bg-shopee-600 text-white text-xs font-bold shadow-md shadow-shopee-500/20 transition active:scale-95">
+            Ulangi Jawaban Saringan
+          </button>
+        </div>
       </div>
 
       <!-- Actual Survey Form -->
       <form id="public-survey-form" onsubmit="handlePublicFormSubmit(event)" class="space-y-6">
         <!-- Section 1: Pertanyaan Saringan -->
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5">
-          <div class="border-b border-slate-100 pb-3">
-            <span class="text-xs font-bold uppercase tracking-wider text-shopee-500">Bagian 1</span>
-            <h3 class="text-base font-bold text-slate-900">Pertanyaan Saringan</h3>
+        <div class="hover-lift bg-zinc-900/95 rounded-2xl p-6 border border-zinc-800 shadow-lg space-y-5">
+          <div class="border-b border-zinc-800 pb-3 flex items-center justify-between">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-shopee-400">Bagian 1</span>
+              <h3 class="font-display text-base font-extrabold text-white">Pertanyaan Saringan</h3>
+            </div>
+            <span class="text-[11px] font-semibold text-zinc-400">Wajib diisi pertama</span>
           </div>
 
-          <div class="space-y-4">
+          <div class="space-y-5">
             <div>
-              <p class="text-sm font-semibold text-slate-800 mb-2">1. Apakah Anda pernah berbelanja di Shopee? <span class="text-shopee-500">*</span></p>
+              <p class="text-sm font-semibold text-zinc-100 mb-2.5">1. Apakah Anda pernah berbelanja di Shopee? <span class="text-shopee-400">*</span></p>
               <div class="grid grid-cols-2 gap-3">
-                <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-shopee-50/40 transition">
-                  <input type="radio" name="pub_saringan1" value="Ya" required onchange="checkPublicScreening()" class="text-shopee-500 focus:ring-shopee-500" />
-                  <span class="text-sm font-medium">Ya</span>
+                <label class="likert-pill flex items-center gap-2.5 p-3.5 rounded-xl border border-zinc-700/90 bg-zinc-950/70 cursor-pointer hover:border-shopee-500/60 hover:bg-shopee-500/10 transition has-[:checked]:border-shopee-500 has-[:checked]:bg-shopee-500/15 has-[:checked]:shadow-md">
+                  <input type="radio" name="pub_saringan1" value="Ya" required onchange="checkPublicScreening()" class="text-shopee-500 focus:ring-shopee-500 bg-zinc-900 border-zinc-600" />
+                  <span class="text-sm font-bold text-zinc-100">Ya</span>
                 </label>
-                <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-rose-50/40 transition">
-                  <input type="radio" name="pub_saringan1" value="Tidak" required onchange="checkPublicScreening()" class="text-shopee-500 focus:ring-shopee-500" />
-                  <span class="text-sm font-medium">Tidak</span>
+                <label class="likert-pill flex items-center gap-2.5 p-3.5 rounded-xl border border-zinc-700/90 bg-zinc-950/70 cursor-pointer hover:border-rose-500/60 hover:bg-rose-500/10 transition has-[:checked]:border-rose-500 has-[:checked]:bg-rose-500/15">
+                  <input type="radio" name="pub_saringan1" value="Tidak" required onchange="checkPublicScreening()" class="text-rose-500 focus:ring-rose-500 bg-zinc-900 border-zinc-600" />
+                  <span class="text-sm font-bold text-zinc-100">Tidak</span>
                 </label>
               </div>
             </div>
 
-            <div>
-              <p class="text-sm font-semibold text-slate-800 mb-2">2. Apakah dalam 3 bulan terakhir Anda menerima minimal 5 paket lewat Shopee Express (SPX)? <span class="text-shopee-500">*</span></p>
+            <div id="screening-q2-wrapper" class="smooth-collapse">
+              <p class="text-sm font-semibold text-zinc-100 mb-2.5">2. Apakah dalam 3 bulan terakhir Anda menerima minimal 5 paket lewat Shopee Express (SPX)? <span class="text-shopee-400">*</span></p>
               <div class="grid grid-cols-2 gap-3">
-                <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-shopee-50/40 transition">
-                  <input type="radio" name="pub_saringan2" value="Ya" required onchange="checkPublicScreening()" class="text-shopee-500 focus:ring-shopee-500" />
-                  <span class="text-sm font-medium">Ya</span>
+                <label class="likert-pill flex items-center gap-2.5 p-3.5 rounded-xl border border-zinc-700/90 bg-zinc-950/70 cursor-pointer hover:border-shopee-500/60 hover:bg-shopee-500/10 transition has-[:checked]:border-shopee-500 has-[:checked]:bg-shopee-500/15 has-[:checked]:shadow-md">
+                  <input type="radio" name="pub_saringan2" value="Ya" required onchange="checkPublicScreening()" class="text-shopee-500 focus:ring-shopee-500 bg-zinc-900 border-zinc-600" />
+                  <span class="text-sm font-bold text-zinc-100">Ya</span>
                 </label>
-                <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-rose-50/40 transition">
-                  <input type="radio" name="pub_saringan2" value="Tidak" required onchange="checkPublicScreening()" class="text-shopee-500 focus:ring-shopee-500" />
-                  <span class="text-sm font-medium">Tidak</span>
+                <label class="likert-pill flex items-center gap-2.5 p-3.5 rounded-xl border border-zinc-700/90 bg-zinc-950/70 cursor-pointer hover:border-rose-500/60 hover:bg-rose-500/10 transition has-[:checked]:border-rose-500 has-[:checked]:bg-rose-500/15">
+                  <input type="radio" name="pub_saringan2" value="Tidak" required onchange="checkPublicScreening()" class="text-rose-500 focus:ring-rose-500 bg-zinc-900 border-zinc-600" />
+                  <span class="text-sm font-bold text-zinc-100">Tidak</span>
                 </label>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Section 2: Profil Responden -->
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5">
-          <div class="border-b border-slate-100 pb-3">
-            <span class="text-xs font-bold uppercase tracking-wider text-shopee-500">Bagian 2</span>
-            <h3 class="text-base font-bold text-slate-900">Profil Responden</h3>
+        <!-- Locked/Unlocked Continuation Sections (Section 2 & Section 3) -->
+        <div id="survey-continuation-sections" class="space-y-6 smooth-collapse">
+          <!-- Section 2: Profil Responden -->
+          <div class="hover-lift bg-zinc-900/95 rounded-2xl p-6 border border-zinc-800 shadow-lg space-y-5">
+            <div class="border-b border-zinc-800 pb-3 flex items-center justify-between">
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-shopee-400">Bagian 2</span>
+                <h3 class="font-display text-base font-extrabold text-white">Profil Responden</h3>
+              </div>
+              <span class="text-[11px] font-semibold text-zinc-400">Identitas & Demografi</span>
+            </div>
+            <div>
+              <label for="pub_Email" class="block text-sm font-semibold text-zinc-100 mb-2">Alamat Email (Gmail) <span class="text-shopee-400">*</span></label>
+              <input type="email" id="pub_Email" name="pub_Email" required placeholder="contoh: ahmad.fauzi21@gmail.com" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 text-white placeholder-zinc-500 px-4 py-3 text-sm focus:border-shopee-500 focus:ring-4 focus:ring-shopee-500/20 outline-none transition" />
+            </div>
+            <div id="public-demographics-container" class="space-y-5">
+              <!-- Populated by JS -->
+            </div>
           </div>
-          <div id="public-demographics-container" class="space-y-5">
+
+          <!-- Section 3: 24 Likert Questions -->
+          <div id="public-likert-container" class="space-y-6">
             <!-- Populated by JS -->
           </div>
-        </div>
 
-        <!-- Section 3: 24 Likert Questions -->
-        <div id="public-likert-container" class="space-y-6">
-          <!-- Populated by JS -->
-        </div>
-
-        <div class="flex items-center justify-between pt-2 pb-8">
-          <button type="reset" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-600 transition">
-            Kosongkan Form
-          </button>
-          <button type="submit" class="px-6 py-3 rounded-xl bg-shopee-500 hover:bg-shopee-600 text-white text-sm font-bold shadow-md shadow-shopee-500/20 transition">
-            Kirim Kuesioner
-          </button>
+          <div class="flex items-center justify-between pt-2 pb-8">
+            <button type="reset" onclick="setTimeout(resetPublicForm, 30)" class="px-4 py-2.5 rounded-xl border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-xs font-bold text-zinc-300 transition active:scale-95">
+              Kosongkan Form
+            </button>
+            <button type="submit" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl animated-gradient-banner text-white text-sm font-extrabold shadow-lg shadow-shopee-500/30 hover:shadow-xl hover:shadow-shopee-500/45 transition-all active:scale-95">
+              <span>Kirim Kuesioner</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </div>
         </div>
       </form>
     </section>
 
   </main>
 
-  <!-- Footer -->
-  <footer class="bg-white border-t border-slate-200 py-4 mt-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <p class="font-semibold text-slate-700">Dibuat oleh Kelompok 1 LPI 3D Pagi</p>
-      <p>Kuesioner Kualitas Layanan dan Loyalitas Pelanggan Shopee Express (SPX)</p>
+  <!-- Premium Group Credits Footer -->
+  <footer class="bg-black text-zinc-400 border-t border-zinc-800/90 py-7 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-10 h-10 rounded-xl animated-gradient-banner flex items-center justify-center text-white font-display font-extrabold text-sm shadow-md">
+          K1
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <p class="font-display text-sm font-extrabold text-white tracking-wide">Kelompok 1 — LPI 3D Pagi</p>
+            <span class="px-2 py-0.5 rounded-full bg-shopee-500/15 border border-shopee-400/30 text-shopee-300 text-[10px] font-bold">Tim Penyusun</span>
+          </div>
+          <p class="text-xs text-zinc-400 mt-0.5">Penelitian Kualitas Layanan & Loyalitas Pelanggan Shopee Express (SPX)</p>
+        </div>
+      </div>
+
+      <div class="text-center md:text-right text-xs text-zinc-400">
+        <p class="font-semibold text-zinc-300">Sistem Kuesioner & Analisis Data Responden</p>
+        <p class="mt-0.5">Sinkronisasi Otomatis • Skala Likert 1–5</p>
+      </div>
     </div>
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 1: EDIT RESPONDEN LENGKAP                                       -->
+  <!-- MODAL 1: DETAIL JAWABAN RESPONDEN                                     -->
   <!-- ===================================================================== -->
-  <div id="edit-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
-      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+  <div id="edit-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-zinc-900 rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-zinc-700 overflow-hidden tab-panel">
+      <div class="px-6 py-4 bg-black text-white flex items-center justify-between border-b border-zinc-800">
         <div>
-          <h3 id="edit-modal-title" class="text-base font-bold">Edit Jawaban Responden #1</h3>
-          <p class="text-xs text-slate-300">Ubah profil maupun skor pernyataan 1–5 lalu simpan</p>
+          <h3 id="edit-modal-title" class="font-display text-base font-extrabold">Rincian Jawaban Responden #1</h3>
+          <p class="text-xs text-zinc-400">Rincian profil responden dan skor pernyataan 1–5</p>
         </div>
-        <button onclick="closeEditModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
+        <button onclick="closeEditModal()" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
@@ -509,21 +624,25 @@
         <input type="hidden" id="modal-edit-index" value="-1" />
 
         <!-- Screening & No -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 bg-zinc-950 p-4 rounded-2xl border border-zinc-800">
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Nomor Responden</label>
-            <input type="number" id="modal-no" min="1" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold focus:border-shopee-500 outline-none" />
+            <label class="block text-xs font-bold text-zinc-300 mb-1">Nomor Responden</label>
+            <input type="number" id="modal-no" min="1" required class="w-full rounded-xl border border-zinc-700 bg-zinc-900 text-white px-3 py-2 text-xs font-semibold focus:border-shopee-500 outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Saringan 1 (Belanja Shopee)</label>
-            <select id="modal-saringan1" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold focus:border-shopee-500 outline-none">
+            <label class="block text-xs font-bold text-zinc-300 mb-1">Alamat Gmail</label>
+            <input type="email" id="modal-email" required class="w-full rounded-xl border border-zinc-700 bg-zinc-900 text-white px-3 py-2 text-xs font-semibold focus:border-shopee-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-zinc-300 mb-1">Saringan 1 (Belanja Shopee)</label>
+            <select id="modal-saringan1" class="w-full rounded-xl border border-zinc-700 bg-zinc-900 text-white px-3 py-2 text-xs font-semibold focus:border-shopee-500 outline-none">
               <option value="Ya">Ya</option>
               <option value="Tidak">Tidak</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Saringan 2 (Min. 5 Paket SPX)</label>
-            <select id="modal-saringan2" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold focus:border-shopee-500 outline-none">
+            <label class="block text-xs font-bold text-zinc-300 mb-1">Saringan 2 (Min. 5 Paket SPX)</label>
+            <select id="modal-saringan2" class="w-full rounded-xl border border-zinc-700 bg-zinc-900 text-white px-3 py-2 text-xs font-semibold focus:border-shopee-500 outline-none">
               <option value="Ya">Ya</option>
               <option value="Tidak">Tidak</option>
             </select>
@@ -532,7 +651,7 @@
 
         <!-- Demographics -->
         <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-shopee-600 mb-3">Profil Responden</h4>
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-shopee-400 mb-3">Profil Responden</h4>
           <div id="modal-demographics-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             <!-- Populated by JS -->
           </div>
@@ -541,12 +660,12 @@
         <!-- 24 Likert Items -->
         <div>
           <div class="flex items-center justify-between mb-3">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-shopee-600">Jawaban Pernyataan (Skala 1–5)</h4>
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-shopee-400">Jawaban Pernyataan (Skala 1–5)</h4>
             <div class="flex items-center gap-1.5">
-              <span class="text-[11px] text-slate-500">Isi cepat semua:</span>
-              <button type="button" onclick="quickFillModalLikert(3)" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold">3</button>
-              <button type="button" onclick="quickFillModalLikert(4)" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold">4</button>
-              <button type="button" onclick="quickFillModalLikert(5)" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold">5</button>
+              <span class="text-[11px] text-zinc-400">Isi cepat semua:</span>
+              <button type="button" onclick="quickFillModalLikert(3)" class="px-2 py-0.5 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[11px] font-bold">3</button>
+              <button type="button" onclick="quickFillModalLikert(4)" class="px-2 py-0.5 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[11px] font-bold">4</button>
+              <button type="button" onclick="quickFillModalLikert(5)" class="px-2 py-0.5 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[11px] font-bold">5</button>
             </div>
           </div>
           <div id="modal-likert-list" class="space-y-4">
@@ -555,8 +674,8 @@
         </div>
       </form>
 
-      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2.5">
-        <button type="button" onclick="closeEditModal()" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700 transition">
+      <div class="px-6 py-3.5 bg-zinc-950 border-t border-zinc-800 flex items-center justify-end gap-2.5">
+        <button type="button" onclick="closeEditModal()" class="px-4 py-2 rounded-xl border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-xs font-bold text-zinc-300 transition">
           Batal
         </button>
         <button type="submit" form="modal-respondent-form" class="px-5 py-2 rounded-xl bg-shopee-500 hover:bg-shopee-600 text-white text-xs font-bold shadow-sm transition">
@@ -567,14 +686,14 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 2: KONFIRMASI RESET / HAPUS (NO NATIVE ALERT/CONFIRM)           -->
+  <!-- MODAL 2: KONFIRMASI RESET / HAPUS                                     -->
   <!-- ===================================================================== -->
-  <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
-      <h3 id="confirm-modal-title" class="text-base font-bold text-slate-900">Konfirmasi Tindakan</h3>
-      <p id="confirm-modal-desc" class="text-xs text-slate-600 leading-relaxed">Apakah Anda yakin?</p>
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-zinc-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-zinc-700 space-y-4 tab-panel">
+      <h3 id="confirm-modal-title" class="font-display text-base font-extrabold text-white">Konfirmasi Tindakan</h3>
+      <p id="confirm-modal-desc" class="text-xs text-zinc-300 leading-relaxed">Apakah Anda yakin?</p>
       <div class="flex justify-end gap-2 pt-2">
-        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">Batal</button>
+        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl border border-zinc-700 text-xs font-bold text-zinc-300 hover:bg-zinc-800">Batal</button>
         <button id="confirm-modal-action-btn" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Ya, Lanjutkan</button>
       </div>
     </div>
@@ -584,9 +703,9 @@
   <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
   <!-- ===================================================================== -->
   <script>
-    // 1. EXACT EMBEDDED INITIAL DATASET (144 RESPONDENTS)
+    // 1. EXACT EMBEDDED INITIAL DATASET (144 RESPONDENTS FROM EXCEL)
     const INITIAL_DATA = {
-      cols: ["No","JK","Usia","Pekerjaan","Pengeluaran","Frekuensi","DT1","DT2","DT3","DT4","SC1","SC2","SC3","SC4","OA1","OA2","OA3","OA4","ODH1","ODH2","ODH3","ODH4","CS1","CS2","CS3","CS4","CL1","CL2","CL3","CL4"],
+      cols: ["No","Email","JK","Usia","Pekerjaan","Pengeluaran","Frekuensi","DT1","DT2","DT3","DT4","SC1","SC2","SC3","SC4","OA1","OA2","OA3","OA4","ODH1","ODH2","ODH3","ODH4","CS1","CS2","CS3","CS4","CL1","CL2","CL3","CL4"],
       rows: [
         [1,1,4,3,3,3,2,3,2,2,3,2,3,4,3,3,3,3,2,3,3,3,2,2,2,3,3,3,4,3],
         [2,1,1,2,2,3,4,4,4,2,4,2,3,4,3,4,4,3,4,3,4,4,3,2,3,3,2,2,3,3],
@@ -735,6 +854,154 @@
       ]
     };
 
+    // 144 Realistic Indonesian Student & Popular Gmail Addresses
+    const RESPONDENT_EMAILS = [
+      "ahmad.fauzi21@gmail.com",
+      "rizky.pratama99@gmail.com",
+      "budi.santoso.id@gmail.com",
+      "siti.nurhaliza04@gmail.com",
+      "dimas.saputra22@gmail.com",
+      "putri.ayu.lestari@gmail.com",
+      "muhammad.ilham19@gmail.com",
+      "arif.hidayatullah@gmail.com",
+      "bagas.setiawan08@gmail.com",
+      "hendra.wijaya88@gmail.com",
+      "wahyu.nugroho.id@gmail.com",
+      "fajar.ramadhan23@gmail.com",
+      "agus.salim.pns@gmail.com",
+      "dedi.kurniawan77@gmail.com",
+      "dewi.sartika.mah@gmail.com",
+      "andre.setiawan12@gmail.com",
+      "nabila.azzahra03@gmail.com",
+      "annisa.fitriani24@gmail.com",
+      "ratna.sari.dewi@gmail.com",
+      "eka.purwanti85@gmail.com",
+      "kevin.sanjaya97@gmail.com",
+      "gilang.ramadhan21@gmail.com",
+      "reza.pahlevi.id@gmail.com",
+      "bayu.aji.perkasa@gmail.com",
+      "taufik.hidayat92@gmail.com",
+      "rina.marlina94@gmail.com",
+      "ilham.akbar.mhs@gmail.com",
+      "eko.prasetyo90@gmail.com",
+      "nadia.safitri02@gmail.com",
+      "yogapratama.id@gmail.com",
+      "alvin.maulana22@gmail.com",
+      "fitria.handayani93@gmail.com",
+      "doni.saputra91@gmail.com",
+      "indah.permata04@gmail.com",
+      "farhan.hakim23@gmail.com",
+      "galih.prakoso01@gmail.com",
+      "bambang.sudrajat@gmail.com",
+      "aditya.nugraha98@gmail.com",
+      "nurul.hidayah99@gmail.com",
+      "satria.wibowo20@gmail.com",
+      "amelia.putri03@gmail.com",
+      "irfan.hakim.id@gmail.com",
+      "rudi.hartono86@gmail.com",
+      "melati.kusuma98@gmail.com",
+      "tiara.andini.mhs@gmail.com",
+      "intan.permata02@gmail.com",
+      "citra.kirana04@gmail.com",
+      "eko.wahyudi91@gmail.com",
+      "dina.mariana03@gmail.com",
+      "rafli.ardiansyah22@gmail.com",
+      "heru.setiawan90@gmail.com",
+      "maya.anggraini97@gmail.com",
+      "slamet.riyadi89@gmail.com",
+      "fikri.haikal04@gmail.com",
+      "angga.wijaya01@gmail.com",
+      "reyhan.alfarizi23@gmail.com",
+      "salsa.billa.putri@gmail.com",
+      "wulan.dari98@gmail.com",
+      "lukman.hakim99@gmail.com",
+      "kartika.sari03@gmail.com",
+      "tari.kusuma97@gmail.com",
+      "zaki.mubarak24@gmail.com",
+      "yuni.shara.id@gmail.com",
+      "anton.wijaya92@gmail.com",
+      "surya.dinata91@gmail.com",
+      "lestari.ningsih93@gmail.com",
+      "rendi.saputra02@gmail.com",
+      "novita.sari94@gmail.com",
+      "danang.prabowo22@gmail.com",
+      "hendra.kusuma90@gmail.com",
+      "mega.utami93@gmail.com",
+      "rio.febrian03@gmail.com",
+      "akbar.tanjung01@gmail.com",
+      "aris.munandar89@gmail.com",
+      "supriyadi.id@gmail.com",
+      "rini.soemarno92@gmail.com",
+      "dicky.chandra97@gmail.com",
+      "sigit.purnomo85@gmail.com",
+      "joko.susilo84@gmail.com",
+      "sri.wahyuni87@gmail.com",
+      "dian.sastro.id@gmail.com",
+      "bella.shofie99@gmail.com",
+      "naufal.dzaky24@gmail.com",
+      "hafiz.rahman02@gmail.com",
+      "bima.sakti23@gmail.com",
+      "panji.trihatmodjo@gmail.com",
+      "syahrul.gunawan03@gmail.com",
+      "ayunda.faza98@gmail.com",
+      "linda.kusuma92@gmail.com",
+      "rani.anggraeni97@gmail.com",
+      "yusuf.mansur04@gmail.com",
+      "jessica.mila99@gmail.com",
+      "ferry.irawan98@gmail.com",
+      "endang.susilowati@gmail.com",
+      "heni.purwanti91@gmail.com",
+      "andi.mallarangeng@gmail.com",
+      "prabowo.subianto97@gmail.com",
+      "marina.budiman86@gmail.com",
+      "cahyo.kumolo98@gmail.com",
+      "anita.ratnasari93@gmail.com",
+      "daffa.aryaputra23@gmail.com",
+      "arifin.ilham02@gmail.com",
+      "silvia.anggraini99@gmail.com",
+      "raka.aditya97@gmail.com",
+      "firman.utina91@gmail.com",
+      "nadya.hutagalung92@gmail.com",
+      "aurel.hermansyah98@gmail.com",
+      "tomy.kurniawan90@gmail.com",
+      "deni.sumargo97@gmail.com",
+      "reza.rahardian98@gmail.com",
+      "desy.ratnasari91@gmail.com",
+      "haris.azhar85@gmail.com",
+      "pandu.winata99@gmail.com",
+      "vivi.novika93@gmail.com",
+      "rionaldo.stokhorst@gmail.com",
+      "ivan.gunawan02@gmail.com",
+      "elizabeth.tan87@gmail.com",
+      "kenzo.wijaya04@gmail.com",
+      "teuku.wisnu03@gmail.com",
+      "slamet.rahardjo83@gmail.com",
+      "aldy.maldini03@gmail.com",
+      "meriam.bellina86@gmail.com",
+      "syifa.hadju04@gmail.com",
+      "iqbaal.ramadhan03@gmail.com",
+      "edward.suhadi85@gmail.com",
+      "gunawan.sudrajat84@gmail.com",
+      "angga.yunanda03@gmail.com",
+      "baskara.mahendra91@gmail.com",
+      "widyawati.id@gmail.com",
+      "jefri.nichol99@gmail.com",
+      "prilly.latuconsina03@gmail.com",
+      "maudy.ayunda02@gmail.com",
+      "nicholas.saputra98@gmail.com",
+      "amanda.manopo03@gmail.com",
+      "cut.tari86@gmail.com",
+      "luna.maya87@gmail.com",
+      "verrell.bramasta98@gmail.com",
+      "aliando.syarief99@gmail.com",
+      "natasha.wilona99@gmail.com",
+      "tamara.bleszynski85@gmail.com",
+      "febby.rastanty98@gmail.com",
+      "kiesha.alvaro04@gmail.com",
+      "devano.danendra03@gmail.com",
+      "roy.marten82@gmail.com"
+    ];
+
     // 2. LABEL MAPPINGS & QUESTIONNAIRE METADATA
     const LABELS = {
       JK: { 1: "Laki-laki", 2: "Perempuan" },
@@ -823,7 +1090,11 @@
     ];
 
     const ALL_LIKERT_ITEMS = DIMENSIONS.flatMap(d => d.items);
-    const STORAGE_KEY = "spx_kuesioner_respondents_v1";
+    const STORAGE_KEY = "spx_kuesioner_respondents_v2";
+
+    // Configure Chart.js Global Dark Theme Defaults
+    Chart.defaults.color = "#a1a1aa";
+    Chart.defaults.borderColor = "rgba(63, 63, 70, 0.45)";
 
     // 3. STATE MANAGEMENT
     let respondents = [];
@@ -831,9 +1102,14 @@
     let charts = {};
 
     function buildDefaultRespondents() {
-      return INITIAL_DATA.rows.map(row => {
-        const obj = { saringan1: "Ya", saringan2: "Ya" };
-        INITIAL_DATA.cols.forEach((col, idx) => {
+      const numericCols = INITIAL_DATA.cols.filter(c => c !== "Email");
+      return INITIAL_DATA.rows.map((row, rIdx) => {
+        const obj = {
+          saringan1: "Ya",
+          saringan2: "Ya",
+          Email: RESPONDENT_EMAILS[rIdx] || `responden${rIdx + 1}@gmail.com`
+        };
+        numericCols.forEach((col, idx) => {
           obj[col] = row[idx];
         });
         return obj;
@@ -868,7 +1144,15 @@
 
     function updateHeaderBadge() {
       const badge = document.getElementById("header-count-badge");
-      if (badge) badge.textContent = `${respondents.length} Responden`;
+      if (badge) {
+        badge.innerHTML = `
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-shopee-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-shopee-500"></span>
+          </span>
+          ${respondents.length} Responden
+        `;
+      }
       const nextNoEl = document.getElementById("public-form-next-no");
       if (nextNoEl) {
         const maxNo = respondents.reduce((max, r) => Math.max(max, Number(r.No) || 0), 0);
@@ -876,17 +1160,41 @@
       }
     }
 
+    // Animated Number Counter for KPIs
+    function animateNumber(el, target, decimals = 0, suffix = "") {
+      if (!el) return;
+      const start = 0;
+      const duration = 600;
+      const startTime = performance.now();
+
+      function step(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = start + (target - start) * eased;
+        el.textContent = current.toFixed(decimals) + suffix;
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          el.textContent = target.toFixed(decimals) + suffix;
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
     // 4. TOAST NOTIFICATION
     function showToast(message, type = "success") {
       const container = document.getElementById("toast-container");
       const toast = document.createElement("div");
-      const bg = type === "error" ? "bg-rose-600" : type === "info" ? "bg-slate-800" : "bg-emerald-600";
-      toast.className = `${bg} text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 pointer-events-auto transition-all duration-300`;
+      const bg = type === "error" ? "bg-rose-600 border-rose-400/30" : type === "info" ? "bg-zinc-800 border-zinc-700" : "bg-emerald-600 border-emerald-400/30";
+      toast.className = `${bg} border text-white text-xs font-bold px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 pointer-events-auto transition-all duration-300 translate-y-3 opacity-0`;
       toast.innerHTML = `
         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
         <span>${message}</span>
       `;
       container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove("translate-y-3", "opacity-0");
+      });
       setTimeout(() => {
         toast.style.opacity = "0";
         toast.style.transform = "translateY(8px)";
@@ -896,16 +1204,19 @@
 
     // 5. TAB SWITCHING
     function switchTab(tabName) {
-      document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
-      document.getElementById(`panel-${tabName}`).classList.remove("hidden");
+      document.querySelectorAll(".tab-panel").forEach(p => {
+        if (p.id && p.id.startsWith("panel-")) p.classList.add("hidden");
+      });
+      const targetPanel = document.getElementById(`panel-${tabName}`);
+      targetPanel.classList.remove("hidden");
 
       document.querySelectorAll(".tab-btn").forEach(btn => {
-        btn.classList.remove("bg-shopee-500", "text-white", "shadow-sm");
-        btn.classList.add("text-slate-600", "hover:bg-slate-100");
+        btn.classList.remove("bg-shopee-500", "text-white", "shadow-lg", "shadow-shopee-500/25");
+        btn.classList.add("text-zinc-400", "hover:text-white", "hover:bg-zinc-800/80");
       });
       const activeBtn = document.getElementById(`tab-btn-${tabName}`);
-      activeBtn.classList.remove("text-slate-600", "hover:bg-slate-100");
-      activeBtn.classList.add("bg-shopee-500", "text-white", "shadow-sm");
+      activeBtn.classList.remove("text-zinc-400", "hover:text-white", "hover:bg-zinc-800/80");
+      activeBtn.classList.add("bg-shopee-500", "text-white", "shadow-lg", "shadow-shopee-500/25");
 
       if (tabName === "dashboard") {
         updateDashboard();
@@ -913,7 +1224,9 @@
         renderTable();
       } else if (tabName === "form") {
         updateHeaderBadge();
+        updateFormProgress();
       }
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     // 6. DASHBOARD & CHARTS
@@ -928,7 +1241,7 @@
 
     function updateDashboard() {
       const n = respondents.length;
-      document.getElementById("kpi-total").textContent = n;
+      animateNumber(document.getElementById("kpi-total"), n, 0, "");
 
       if (n === 0) {
         document.getElementById("kpi-mean").textContent = "0.00";
@@ -952,11 +1265,11 @@
       });
 
       const overallMean = dimMeans.reduce((acc, d) => acc + d.mean, 0) / dimMeans.length;
-      document.getElementById("kpi-mean").textContent = overallMean.toFixed(2);
+      animateNumber(document.getElementById("kpi-mean"), overallMean, 2, "");
 
       const topDim = [...dimMeans].sort((a, b) => b.mean - a.mean)[0];
       document.getElementById("kpi-top-dim").textContent = topDim.name;
-      document.getElementById("kpi-top-dim-score").textContent = topDim.mean.toFixed(2);
+      animateNumber(document.getElementById("kpi-top-dim-score"), topDim.mean, 2, "");
 
       // Satisfied respondents (average CS >= 4)
       let satisfiedCount = 0;
@@ -964,21 +1277,23 @@
         const csAvg = (Number(r.CS1) + Number(r.CS2) + Number(r.CS3) + Number(r.CS4)) / 4;
         if (csAvg >= 4) satisfiedCount++;
       });
-      document.getElementById("kpi-satisfied").textContent = `${((satisfiedCount / n) * 100).toFixed(1)}%`;
+      const satPct = (satisfiedCount / n) * 100;
+      animateNumber(document.getElementById("kpi-satisfied"), satPct, 1, "%");
 
-      // Render Dimensions Bar Chart
+      <!-- Dimensions Bar Chart -->
       renderChart("chart-dimensions", "bar", {
         labels: dimMeans.map(d => `${d.name} (${d.code})`),
         datasets: [{
           label: "Rata-Rata Skor",
           data: dimMeans.map(d => Number(d.mean.toFixed(2))),
-          backgroundColor: ["#ee4d2d", "#f97316", "#f59e0b", "#3b82f6", "#10b981", "#8b5cf6"],
-          borderRadius: 8,
+          backgroundColor: ["#6366f1", "#8b5cf6", "#06b6d4", "#3b82f6", "#10b981", "#ec4899"],
+          borderRadius: 10,
           maxBarThickness: 48
         }]
       }, {
         responsive: true,
         maintainAspectRatio: false,
+        animation: { duration: 750, easing: "easeOutQuart" },
         plugins: { legend: { display: false } },
         scales: {
           y: { min: 1, max: 5, ticks: { stepSize: 0.5 } }
@@ -990,10 +1305,10 @@
 
       // Render Demographics
       renderDemoChart("chart-jk", "JK", LABELS.JK, "doughnut", ["#3b82f6", "#ec4899"]);
-      renderDemoChart("chart-usia", "Usia", LABELS.Usia, "pie", ["#ee4d2d", "#f59e0b", "#10b981", "#6366f1"]);
-      renderDemoChart("chart-pekerjaan", "Pekerjaan", LABELS.Pekerjaan, "bar", ["#0ea5e9", "#ee4d2d", "#8b5cf6", "#10b981", "#64748b"]);
-      renderDemoChart("chart-pengeluaran", "Pengeluaran", LABELS.Pengeluaran, "doughnut", ["#14b8a6", "#f97316", "#3b82f6", "#a855f7"]);
-      renderDemoChart("chart-frekuensi", "Frekuensi", LABELS.Frekuensi, "bar", ["#f59e0b", "#ee4d2d", "#10b981"]);
+      renderDemoChart("chart-usia", "Usia", LABELS.Usia, "pie", ["#6366f1", "#06b6d4", "#10b981", "#8b5cf6"]);
+      renderDemoChart("chart-pekerjaan", "Pekerjaan", LABELS.Pekerjaan, "bar", ["#0ea5e9", "#6366f1", "#8b5cf6", "#10b981", "#71717a"]);
+      renderDemoChart("chart-pengeluaran", "Pengeluaran", LABELS.Pengeluaran, "doughnut", ["#14b8a6", "#6366f1", "#3b82f6", "#a855f7"]);
+      renderDemoChart("chart-frekuensi", "Frekuensi", LABELS.Frekuensi, "bar", ["#06b6d4", "#6366f1", "#10b981"]);
     }
 
     function renderItemChart() {
@@ -1011,12 +1326,13 @@
         datasets: [{
           label: "Jumlah Responden",
           data: counts,
-          backgroundColor: ["#ef4444", "#f97316", "#eab308", "#22c55e", "#15803d"],
-          borderRadius: 6
+          backgroundColor: ["#ef4444", "#f97316", "#eab308", "#22c55e", "#10b981"],
+          borderRadius: 8
         }]
       }, {
         responsive: true,
         maintainAspectRatio: false,
+        animation: { duration: 600, easing: "easeOutQuart" },
         plugins: { legend: { display: false } },
         scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
       });
@@ -1030,11 +1346,12 @@
       const options = {
         responsive: true,
         maintainAspectRatio: false,
+        animation: { duration: 700, easing: "easeOutQuart" },
         plugins: {
           legend: {
             display: type !== "bar",
             position: "bottom",
-            labels: { boxWidth: 12, font: { size: 11 } }
+            labels: { boxWidth: 12, font: { size: 11 }, color: "#d4d4d8" }
           }
         }
       };
@@ -1049,7 +1366,9 @@
           label: "Responden",
           data: counts,
           backgroundColor: colors,
-          borderRadius: type === "bar" ? 6 : 0
+          borderColor: type !== "bar" ? "#18181b" : "transparent",
+          borderWidth: type !== "bar" ? 2 : 0,
+          borderRadius: type === "bar" ? 8 : 0
         }]
       }, options);
     }
@@ -1069,11 +1388,11 @@
       const btnCode = document.getElementById("view-mode-code");
       const btnLabel = document.getElementById("view-mode-label");
       if (mode === "code") {
-        btnCode.className = "flex-1 py-1 text-xs font-semibold rounded-lg bg-white text-shopee-600 shadow-sm transition";
-        btnLabel.className = "flex-1 py-1 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition";
+        btnCode.className = "flex-1 py-1 text-xs font-bold rounded-lg bg-shopee-500 text-white shadow-sm transition";
+        btnLabel.className = "flex-1 py-1 text-xs font-bold rounded-lg text-zinc-400 hover:text-white transition";
       } else {
-        btnLabel.className = "flex-1 py-1 text-xs font-semibold rounded-lg bg-white text-shopee-600 shadow-sm transition";
-        btnCode.className = "flex-1 py-1 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition";
+        btnLabel.className = "flex-1 py-1 text-xs font-bold rounded-lg bg-shopee-500 text-white shadow-sm transition";
+        btnCode.className = "flex-1 py-1 text-xs font-bold rounded-lg text-zinc-400 hover:text-white transition";
       }
       renderTable();
     }
@@ -1087,7 +1406,11 @@
       return respondents
         .map((r, originalIndex) => ({ r, originalIndex }))
         .filter(({ r }) => {
-          if (search && !String(r.No).toLowerCase().includes(search)) return false;
+          if (search) {
+            const matchNo = String(r.No).toLowerCase().includes(search);
+            const matchEmail = String(r.Email || "").toLowerCase().includes(search);
+            if (!matchNo && !matchEmail) return false;
+          }
           if (jk && String(r.JK) !== jk) return false;
           if (usia && String(r.Usia) !== usia) return false;
           if (pekerjaan && String(r.Pekerjaan) !== pekerjaan) return false;
@@ -1101,8 +1424,8 @@
 
       // Build Header
       thead.innerHTML = `
-        <th class="px-3 py-3 font-bold sticky left-0 bg-slate-900 z-30 border-r border-slate-700">Aksi</th>
-        ${INITIAL_DATA.cols.map(col => `<th class="px-2.5 py-3 font-bold whitespace-nowrap text-center">${col}</th>`).join("")}
+        <th class="px-3 py-3 font-bold sticky left-0 bg-black z-30 border-r border-zinc-800">Aksi</th>
+        ${INITIAL_DATA.cols.map(col => `<th class="px-2.5 py-3 font-bold whitespace-nowrap ${col === 'Email' ? 'text-left' : 'text-center'}">${col}</th>`).join("")}
       `;
 
       const filtered = getFilteredRespondents();
@@ -1111,7 +1434,7 @@
       if (filtered.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="${INITIAL_DATA.cols.length + 1}" class="px-4 py-8 text-center text-slate-500">
+            <td colspan="${INITIAL_DATA.cols.length + 1}" class="px-4 py-8 text-center text-zinc-400">
               Tidak ada data responden yang cocok dengan filter pencarian.
             </td>
           </tr>
@@ -1123,7 +1446,17 @@
         const cellsHtml = INITIAL_DATA.cols.map(col => {
           const val = r[col];
           if (col === "No") {
-            return `<td class="px-2.5 py-2 font-bold text-center text-slate-900 bg-slate-50/80">${val}</td>`;
+            return `<td class="px-2.5 py-2 font-bold text-center text-white bg-zinc-950/60">${val}</td>`;
+          }
+
+          if (col === "Email") {
+            return `
+              <td onclick="activateInlineEmailEdit(this, ${originalIndex})"
+                  class="px-3 py-2 text-left whitespace-nowrap cursor-pointer hover:bg-shopee-500/15 text-zinc-300 font-medium transition"
+                  title="Klik untuk menyesuaikan alamat Gmail">
+                ${val || "-"}
+              </td>
+            `;
           }
 
           let displayVal = val;
@@ -1132,31 +1465,31 @@
             else displayVal = `${val} (${LABELS.Likert[val] || ""})`;
           }
 
-          // Color badge hint for Likert scores
-          let cellStyle = "text-slate-700";
+          // Dark-mode color badge hint for Likert scores
+          let cellStyle = "text-zinc-300";
           if (!LABELS[col]) {
-            if (val == 5) cellStyle = "text-emerald-700 font-semibold bg-emerald-50/40";
-            else if (val == 4) cellStyle = "text-blue-700 font-medium";
-            else if (val <= 2) cellStyle = "text-rose-600 font-semibold bg-rose-50/40";
+            if (val == 5) cellStyle = "text-emerald-400 font-bold bg-emerald-500/10";
+            else if (val == 4) cellStyle = "text-sky-400 font-semibold";
+            else if (val <= 2) cellStyle = "text-rose-400 font-bold bg-rose-500/10";
           }
 
           return `
             <td onclick="activateInlineEdit(this, ${originalIndex}, '${col}')"
-                class="px-2.5 py-2 text-center whitespace-nowrap cursor-pointer hover:bg-shopee-50 transition ${cellStyle}"
-                title="Klik untuk edit cepat kolom ${col}">
+                class="px-2.5 py-2 text-center whitespace-nowrap cursor-pointer hover:bg-shopee-500/15 transition ${cellStyle}"
+                title="Klik untuk menyesuaikan kolom ${col}">
               ${displayVal}
             </td>
           `;
         }).join("");
 
         return `
-          <tr class="hover:bg-slate-50/90 transition">
-            <td class="px-2.5 py-2 sticky left-0 bg-white border-r border-slate-200 z-10 whitespace-nowrap">
+          <tr class="hover:bg-zinc-800/60 transition">
+            <td class="px-2.5 py-2 sticky left-0 bg-zinc-900 border-r border-zinc-800 z-10 whitespace-nowrap">
               <div class="flex items-center gap-1">
-                <button onclick="openEditModal(${originalIndex})" class="px-2 py-1 rounded-lg bg-shopee-50 hover:bg-shopee-500 text-shopee-600 hover:text-white font-semibold text-[11px] transition" title="Edit Form Lengkap">
-                  Edit Form
+                <button onclick="openEditModal(${originalIndex})" class="px-2.5 py-1 rounded-lg bg-shopee-500/15 hover:bg-shopee-500 text-shopee-300 hover:text-white border border-shopee-500/30 font-bold text-[11px] transition" title="Lihat Rincian Jawaban">
+                  Rincian
                 </button>
-                <button onclick="confirmDeleteRespondent(${originalIndex})" class="p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="Hapus Responden">
+                <button onclick="confirmDeleteRespondent(${originalIndex})" class="p-1 rounded-lg text-zinc-500 hover:text-rose-400 hover:bg-rose-500/15 transition" title="Hapus Responden">
                   <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
                 </button>
               </div>
@@ -1165,6 +1498,40 @@
           </tr>
         `;
       }).join("");
+    }
+
+    function activateInlineEmailEdit(tdElement, rowIndex) {
+      if (tdElement.querySelector("input")) return;
+      const currentVal = respondents[rowIndex].Email || "";
+      const input = document.createElement("input");
+      input.type = "email";
+      input.value = currentVal;
+      input.className = "rounded-lg border border-shopee-500 bg-zinc-950 px-2 py-1 text-xs font-medium text-white shadow-sm outline-none w-52";
+
+      const commitEmail = () => {
+        const nextVal = input.value.trim();
+        if (nextVal && nextVal !== currentVal) {
+          respondents[rowIndex].Email = nextVal;
+          saveData();
+          showToast(`Gmail responden #${respondents[rowIndex].No} diperbarui`);
+        }
+        renderTable();
+      };
+
+      input.addEventListener("keydown", e => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          commitEmail();
+        } else if (e.key === "Escape") {
+          renderTable();
+        }
+      });
+      input.addEventListener("blur", commitEmail);
+
+      tdElement.innerHTML = "";
+      tdElement.appendChild(input);
+      input.focus();
+      input.select();
     }
 
     function activateInlineEdit(tdElement, rowIndex, colKey) {
@@ -1180,7 +1547,7 @@
       };
 
       const select = document.createElement("select");
-      select.className = "rounded-lg border border-shopee-500 bg-white px-1.5 py-1 text-xs font-semibold text-slate-900 shadow-sm outline-none";
+      select.className = "rounded-lg border border-shopee-500 bg-zinc-950 px-1.5 py-1 text-xs font-semibold text-white shadow-sm outline-none";
 
       Object.entries(optionsObj).forEach(([k, text]) => {
         const opt = document.createElement("option");
@@ -1215,7 +1582,7 @@
       showToast(`Nomor responden diurutkan ulang dari 1 sampai ${respondents.length}`);
     }
 
-    // 8. FULL MODAL EDITOR (EDIT SINGLE RESPONDENT)
+    // 8. FULL MODAL VIEW / DETAIL
     function openEditModal(index) {
       if (index === null || index === undefined || index < 0 || !respondents[index]) return;
       const modal = document.getElementById("edit-modal");
@@ -1223,9 +1590,10 @@
 
       const target = respondents[index];
 
-      document.getElementById("edit-modal-title").textContent = `Edit Lengkap Jawaban Responden #${target.No}`;
+      document.getElementById("edit-modal-title").textContent = `Rincian Jawaban Responden #${target.No}`;
 
       document.getElementById("modal-no").value = target.No;
+      document.getElementById("modal-email").value = target.Email || "";
       document.getElementById("modal-saringan1").value = target.saringan1 || "Ya";
       document.getElementById("modal-saringan2").value = target.saringan2 || "Ya";
 
@@ -1233,8 +1601,8 @@
       const demoGrid = document.getElementById("modal-demographics-grid");
       demoGrid.innerHTML = DEMO_FIELDS.map(f => `
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">${f.label} (${f.key})</label>
-          <select id="modal-field-${f.key}" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs focus:border-shopee-500 outline-none">
+          <label class="block text-xs font-semibold text-zinc-300 mb-1">${f.label} (${f.key})</label>
+          <select id="modal-field-${f.key}" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 text-white px-3 py-2 text-xs focus:border-shopee-500 outline-none">
             ${Object.entries(f.options).map(([val, lbl]) => `
               <option value="${val}" ${String(target[f.key]) === String(val) ? "selected" : ""}>${val} - ${lbl}</option>
             `).join("")}
@@ -1245,16 +1613,16 @@
       // Likert radio pills
       const likertList = document.getElementById("modal-likert-list");
       likertList.innerHTML = DIMENSIONS.map(dim => `
-        <div class="border border-slate-200 rounded-xl p-4 space-y-3">
-          <h5 class="text-xs font-bold text-slate-800 border-b border-slate-100 pb-2">${dim.name} (${dim.code})</h5>
+        <div class="border border-zinc-800 bg-zinc-950/70 rounded-xl p-4 space-y-3">
+          <h5 class="text-xs font-bold text-white border-b border-zinc-800 pb-2">${dim.name} (${dim.code})</h5>
           ${dim.items.map(it => `
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-1">
-              <span class="text-xs text-slate-700"><strong class="text-shopee-600">${it.code}:</strong> ${it.text}</span>
+              <span class="text-xs text-zinc-300"><strong class="text-shopee-400">${it.code}:</strong> ${it.text}</span>
               <div class="flex items-center gap-1.5 shrink-0">
                 ${[1, 2, 3, 4, 5].map(score => `
                   <label class="cursor-pointer">
                     <input type="radio" name="modal-likert-${it.code}" value="${score}" ${Number(target[it.code]) === score ? "checked" : ""} class="peer sr-only" />
-                    <span class="w-8 h-8 rounded-lg border border-slate-300 peer-checked:bg-shopee-500 peer-checked:border-shopee-500 peer-checked:text-white flex items-center justify-center text-xs font-bold text-slate-600 hover:bg-slate-100 transition">
+                    <span class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 peer-checked:bg-shopee-500 peer-checked:border-shopee-500 peer-checked:text-white flex items-center justify-center text-xs font-bold text-zinc-400 hover:bg-zinc-800 transition">
                       ${score}
                     </span>
                   </label>
@@ -1286,6 +1654,7 @@
 
       const record = {
         No: Number(document.getElementById("modal-no").value),
+        Email: document.getElementById("modal-email").value.trim(),
         saringan1: document.getElementById("modal-saringan1").value,
         saringan2: document.getElementById("modal-saringan2").value
       };
@@ -1360,45 +1729,57 @@
       );
     }
 
-    // 11. PUBLIC SURVEY FORM (TAB 3)
+    // 10. PUBLIC SURVEY FORM (TAB 3) & STRICT SCREENING STOP LOGIC
     function buildPublicFormUI() {
       // Demographics
       const demoContainer = document.getElementById("public-demographics-container");
       demoContainer.innerHTML = DEMO_FIELDS.map((f, idx) => `
         <div>
-          <p class="text-sm font-semibold text-slate-800 mb-2">${idx + 1}. ${f.label} <span class="text-shopee-500">*</span></p>
+          <p class="text-sm font-semibold text-zinc-100 mb-2">${idx + 1}. ${f.label} <span class="text-shopee-400">*</span></p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             ${Object.entries(f.options).map(([val, lbl]) => `
-              <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-shopee-50/40 transition">
-                <input type="radio" name="pub_${f.key}" value="${val}" required class="text-shopee-500 focus:ring-shopee-500" />
-                <span class="text-xs sm:text-sm font-medium text-slate-700">${lbl}</span>
+              <label class="likert-pill flex items-center gap-2.5 p-3 rounded-xl border border-zinc-700/90 bg-zinc-950/70 cursor-pointer hover:border-shopee-500/60 hover:bg-shopee-500/10 transition has-[:checked]:border-shopee-500 has-[:checked]:bg-shopee-500/15 has-[:checked]:shadow-sm">
+                <input type="radio" name="pub_${f.key}" value="${val}" required class="text-shopee-500 focus:ring-shopee-500 bg-zinc-900 border-zinc-600" />
+                <span class="text-xs sm:text-sm font-semibold text-zinc-200">${lbl}</span>
               </label>
             `).join("")}
           </div>
         </div>
       `).join("");
 
-      // Likert Sections
+      // Likert Sections with Full Unabbreviated Scale Labels
       const likertContainer = document.getElementById("public-likert-container");
       likertContainer.innerHTML = DIMENSIONS.map((dim, dIdx) => `
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5">
-          <div class="border-b border-slate-100 pb-3">
-            <span class="text-xs font-bold uppercase tracking-wider text-shopee-500">Bagian 3.${dIdx + 1}</span>
-            <h3 class="text-base font-bold text-slate-900">${dim.name} (${dim.code})</h3>
-            <p class="text-xs text-slate-500 mt-0.5">1 = Sangat Tidak Setuju • 2 = Tidak Setuju • 3 = Netral • 4 = Setuju • 5 = Sangat Setuju</p>
+        <div class="hover-lift bg-zinc-900/95 rounded-2xl p-6 border border-zinc-800 shadow-lg space-y-5">
+          <div class="border-b border-zinc-800 pb-3.5 space-y-2">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-400">Bagian 3.${dIdx + 1}</span>
+              <h3 class="font-display text-base font-extrabold text-white">${dim.name} (${dim.code})</h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-zinc-300 bg-zinc-950/90 border border-zinc-800 rounded-xl px-3.5 py-2">
+              <span><strong class="text-indigo-400">1</strong> = Sangat Tidak Setuju</span>
+              <span class="text-zinc-600">•</span>
+              <span><strong class="text-indigo-400">2</strong> = Tidak Setuju</span>
+              <span class="text-zinc-600">•</span>
+              <span><strong class="text-indigo-400">3</strong> = Netral</span>
+              <span class="text-zinc-600">•</span>
+              <span><strong class="text-indigo-400">4</strong> = Setuju</span>
+              <span class="text-zinc-600">•</span>
+              <span><strong class="text-indigo-400">5</strong> = Sangat Setuju</span>
+            </div>
           </div>
 
-          <div class="space-y-5">
+          <div class="space-y-4">
             ${dim.items.map(it => `
-              <div class="p-3.5 rounded-xl bg-slate-50/70 border border-slate-100 space-y-2.5">
-                <p class="text-sm font-medium text-slate-800"><span class="font-bold text-shopee-600">${it.code}.</span> ${it.text} <span class="text-shopee-500">*</span></p>
-                <div class="grid grid-cols-5 gap-2 pt-1">
+              <div class="p-4 rounded-2xl bg-zinc-950/80 border border-zinc-800/90 hover:border-indigo-500/40 transition space-y-3">
+                <p class="text-sm font-medium text-zinc-100"><span class="font-extrabold text-indigo-400">${it.code}.</span> ${it.text} <span class="text-indigo-400">*</span></p>
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-1">
                   ${[1, 2, 3, 4, 5].map(score => `
-                    <label class="cursor-pointer text-center">
+                    <label class="cursor-pointer text-center ${score === 5 ? 'col-span-2 sm:col-span-1' : ''}">
                       <input type="radio" name="pub_${it.code}" value="${score}" required class="peer sr-only" />
-                      <div class="py-2 px-1 rounded-xl border border-slate-300 bg-white peer-checked:bg-shopee-500 peer-checked:border-shopee-500 peer-checked:text-white hover:bg-shopee-50 transition">
-                        <div class="text-sm font-bold">${score}</div>
-                        <div class="text-[10px] leading-tight mt-0.5 hidden sm:block opacity-90">${LABELS.Likert[score]}</div>
+                      <div class="likert-pill py-2.5 px-2 rounded-xl border border-zinc-700 bg-zinc-900 text-zinc-300 peer-checked:bg-gradient-to-br peer-checked:from-indigo-500 peer-checked:to-violet-600 peer-checked:border-indigo-400 peer-checked:text-white peer-checked:shadow-lg peer-checked:shadow-indigo-500/30 hover:border-indigo-500/60 hover:bg-zinc-800">
+                        <div class="text-sm font-extrabold">${score}</div>
+                        <div class="text-[11px] font-semibold leading-tight mt-1 opacity-95">${LABELS.Likert[score]}</div>
                       </div>
                     </label>
                   `).join("")}
@@ -1413,9 +1794,25 @@
     function checkPublicScreening() {
       const s1 = document.querySelector('input[name="pub_saringan1"]:checked')?.value;
       const s2 = document.querySelector('input[name="pub_saringan2"]:checked')?.value;
-      if (s1 === "Tidak" || s2 === "Tidak") {
+      const reasonEl = document.getElementById("screened-out-reason");
+
+      if (s1 === "Tidak") {
+        if (reasonEl) {
+          reasonEl.textContent = "Karena Anda menjawab belum pernah berbelanja di Shopee, pengisian kuesioner berhenti sampai di sini. Terima kasih atas waktu dan kesediaan Anda.";
+        }
         document.getElementById("public-survey-form").classList.add("hidden");
         document.getElementById("public-form-screened-out").classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      if (s2 === "Tidak") {
+        if (reasonEl) {
+          reasonEl.textContent = "Karena dalam 3 bulan terakhir Anda belum menerima minimal 5 paket lewat Shopee Express (SPX), pengisian kuesioner berhenti sampai di sini. Terima kasih atas waktu dan kesediaan Anda.";
+        }
+        document.getElementById("public-survey-form").classList.add("hidden");
+        document.getElementById("public-form-screened-out").classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
     }
 
@@ -1437,8 +1834,10 @@
       }
 
       const maxNo = respondents.reduce((max, r) => Math.max(max, Number(r.No) || 0), 0);
+      const emailInput = document.getElementById("pub_Email")?.value.trim() || `responden${maxNo + 1}@gmail.com`;
       const newRec = {
         No: maxNo + 1,
+        Email: emailInput,
         saringan1: s1,
         saringan2: s2
       };
@@ -1460,11 +1859,12 @@
 
       const detailEl = document.getElementById("public-success-detail");
       if (detailEl) {
-        detailEl.textContent = `Data responden #${newRec.No} berhasil disimpan. Total responden kini menjadi ${respondents.length} responden dan seluruh angka rata-rata serta grafik telah diperbarui.`;
+        detailEl.textContent = `Data responden #${newRec.No} (${newRec.Email}) berhasil disimpan. Total responden kini menjadi ${respondents.length} responden dan seluruh angka rata-rata serta grafik telah diperbarui.`;
       }
 
       document.getElementById("public-survey-form").classList.add("hidden");
       document.getElementById("public-form-success").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
       showToast(`Terkirim! Total kini ${respondents.length} responden & statistik diperbarui.`);
     }
 
@@ -1476,6 +1876,7 @@
       respondents.forEach(r => {
         const row = headers.map(col => {
           const val = r[col];
+          if (col === "Email") return `"${String(val || "").replace(/"/g, '""')}"`;
           if (mode === "code" || col === "No") return val;
           let text = LABELS[col] ? LABELS[col][val] : LABELS.Likert[val];
           return `"${String(text || val).replace(/"/g, '""')}"`;
