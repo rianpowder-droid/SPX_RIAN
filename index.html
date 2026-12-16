@@ -600,7 +600,6 @@
 
       <div class="text-center md:text-right text-xs text-zinc-400">
         <p class="font-semibold text-zinc-300">Sistem Kuesioner & Analisis Data Responden</p>
-        <p class="mt-0.5">Sinkronisasi Otomatis • Skala Likert 1–5</p>
       </div>
     </div>
   </footer>
@@ -1280,7 +1279,7 @@
       const satPct = (satisfiedCount / n) * 100;
       animateNumber(document.getElementById("kpi-satisfied"), satPct, 1, "%");
 
-      <!-- Dimensions Bar Chart -->
+      // Dimensions Bar Chart
       renderChart("chart-dimensions", "bar", {
         labels: dimMeans.map(d => `${d.name} (${d.code})`),
         datasets: [{
@@ -1747,39 +1746,26 @@
         </div>
       `).join("");
 
-      // Likert Sections with Full Unabbreviated Scale Labels
+      // Likert Sections with 5-column horizontal layout on all screen sizes
       const likertContainer = document.getElementById("public-likert-container");
       likertContainer.innerHTML = DIMENSIONS.map((dim, dIdx) => `
-        <div class="hover-lift bg-zinc-900/95 rounded-2xl p-6 border border-zinc-800 shadow-lg space-y-5">
-          <div class="border-b border-zinc-800 pb-3.5 space-y-2">
-            <div>
-              <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-400">Bagian 3.${dIdx + 1}</span>
-              <h3 class="font-display text-base font-extrabold text-white">${dim.name} (${dim.code})</h3>
-            </div>
-            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-zinc-300 bg-zinc-950/90 border border-zinc-800 rounded-xl px-3.5 py-2">
-              <span><strong class="text-indigo-400">1</strong> = Sangat Tidak Setuju</span>
-              <span class="text-zinc-600">•</span>
-              <span><strong class="text-indigo-400">2</strong> = Tidak Setuju</span>
-              <span class="text-zinc-600">•</span>
-              <span><strong class="text-indigo-400">3</strong> = Netral</span>
-              <span class="text-zinc-600">•</span>
-              <span><strong class="text-indigo-400">4</strong> = Setuju</span>
-              <span class="text-zinc-600">•</span>
-              <span><strong class="text-indigo-400">5</strong> = Sangat Setuju</span>
-            </div>
+        <div class="hover-lift bg-zinc-900/95 rounded-2xl p-5 sm:p-6 border border-zinc-800 shadow-lg space-y-5">
+          <div class="border-b border-zinc-800 pb-3">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-400">Bagian 3.${dIdx + 1}</span>
+            <h3 class="font-display text-base font-extrabold text-white">${dim.name} (${dim.code})</h3>
           </div>
 
           <div class="space-y-4">
             ${dim.items.map(it => `
-              <div class="p-4 rounded-2xl bg-zinc-950/80 border border-zinc-800/90 hover:border-indigo-500/40 transition space-y-3">
+              <div class="p-3.5 sm:p-4 rounded-2xl bg-zinc-950/80 border border-zinc-800/90 hover:border-indigo-500/40 transition space-y-3">
                 <p class="text-sm font-medium text-zinc-100"><span class="font-extrabold text-indigo-400">${it.code}.</span> ${it.text} <span class="text-indigo-400">*</span></p>
-                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-1">
+                <div class="grid grid-cols-5 gap-1.5 sm:gap-2 pt-1">
                   ${[1, 2, 3, 4, 5].map(score => `
-                    <label class="cursor-pointer text-center ${score === 5 ? 'col-span-2 sm:col-span-1' : ''}">
+                    <label class="cursor-pointer text-center flex">
                       <input type="radio" name="pub_${it.code}" value="${score}" required class="peer sr-only" />
-                      <div class="likert-pill py-2.5 px-2 rounded-xl border border-zinc-700 bg-zinc-900 text-zinc-300 peer-checked:bg-gradient-to-br peer-checked:from-indigo-500 peer-checked:to-violet-600 peer-checked:border-indigo-400 peer-checked:text-white peer-checked:shadow-lg peer-checked:shadow-indigo-500/30 hover:border-indigo-500/60 hover:bg-zinc-800">
-                        <div class="text-sm font-extrabold">${score}</div>
-                        <div class="text-[11px] font-semibold leading-tight mt-1 opacity-95">${LABELS.Likert[score]}</div>
+                      <div class="likert-pill w-full flex flex-col items-center justify-center py-2 sm:py-2.5 px-1 sm:px-2 rounded-xl border border-zinc-700 bg-zinc-900 text-zinc-300 peer-checked:bg-gradient-to-br peer-checked:from-indigo-500 peer-checked:to-violet-600 peer-checked:border-indigo-400 peer-checked:text-white peer-checked:shadow-lg peer-checked:shadow-indigo-500/30 hover:border-indigo-500/60 hover:bg-zinc-800">
+                        <div class="text-xs sm:text-sm font-extrabold">${score}</div>
+                        <div class="text-[9px] sm:text-[11px] font-semibold leading-tight mt-0.5 opacity-95 break-words">${LABELS.Likert[score]}</div>
                       </div>
                     </label>
                   `).join("")}
