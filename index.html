@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistem Manajemen & Kuesioner Layanan Shopee Express (SPX)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            shopee: {
+              50: '#fff5f2',
+              100: '#ffe6df',
+              200: '#ffcabd',
+              300: '#ffa48f',
+              400: '#ff7152',
+              500: '#ee4d2d',
+              600: '#d73211',
+              700: '#b4250a',
+              800: '#94210c',
+              900: '#7b2110',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom subtle scrollbars for wide spreadsheet table */
+    .custom-scrollbar::-webkit-scrollbar {
+      height: 8px;
+      width: 8px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    /* Smooth fade transitions */
+    .tab-panel {
+      animation: fadeIn 0.2s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3.5 gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-shopee-500 to-shopee-600 flex items-center justify-center text-white shadow-md shadow-shopee-500/20 shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+              <line x1="12" y1="22.08" x2="12" y2="12"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Kuesioner & Data SPX</h1>
+              <span id="header-count-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-shopee-100 text-shopee-700">
+                144 Responden
+              </span>
+            </div>
+            <p class="text-xs text-slate-500">Dibuat oleh Kelompok 1 LPI 3D Pagi • Survei Layanan Shopee Express</p>
+          </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0" aria-label="Tabs">
+          <button onclick="switchTab('form')" id="tab-btn-form" class="tab-btn active-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-shopee-500 text-white shadow-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            Formulir Kuesioner
+          </button>
+          <button onclick="switchTab('dashboard')" id="tab-btn-dashboard" class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            Ringkasan & Grafik
+          </button>
+          <button onclick="switchTab('data')" id="tab-btn-data" class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18"/></svg>
+            Data Responden
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: DASHBOARD & GRAFIK STATISTIK                                   -->
+    <!-- ===================================================================== -->
+    <section id="panel-dashboard" class="tab-panel hidden space-y-6">
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Responden</span>
+            <span class="p-2 rounded-xl bg-shopee-50 text-shopee-500">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+          </div>
+          <div class="mt-3 flex items-baseline gap-2">
+            <h2 id="kpi-total" class="text-3xl font-extrabold text-slate-900">144</h2>
+            <span class="text-xs font-medium text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">100% Valid</span>
+          </div>
+          <p class="text-xs text-slate-500 mt-1">Otomatis terupdate saat ditambah/dihapus</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Rata-Rata Skor Likert</span>
+            <span class="p-2 rounded-xl bg-amber-50 text-amber-500">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </span>
+          </div>
+          <div class="mt-3 flex items-baseline gap-2">
+            <h2 id="kpi-mean" class="text-3xl font-extrabold text-slate-900">3.79</h2>
+            <span class="text-xs font-medium text-slate-500">/ 5.00 skala</span>
+          </div>
+          <p class="text-xs text-slate-500 mt-1">Rata-rata dari seluruh 24 item pernyataan</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Dimensi Tertinggi</span>
+            <span class="p-2 rounded-xl bg-blue-50 text-blue-600">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            </span>
+          </div>
+          <div class="mt-3 flex items-baseline gap-2">
+            <h2 id="kpi-top-dim" class="text-xl font-extrabold text-slate-900 truncate">Biaya Kirim</h2>
+            <span id="kpi-top-dim-score" class="text-sm font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">3.86</span>
+          </div>
+          <p class="text-xs text-slate-500 mt-1">Variabel dengan penilaian paling positif</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Tingkat Kepuasan (CS)</span>
+            <span class="p-2 rounded-xl bg-emerald-50 text-emerald-600">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </span>
+          </div>
+          <div class="mt-3 flex items-baseline gap-2">
+            <h2 id="kpi-satisfied" class="text-3xl font-extrabold text-slate-900">71.5%</h2>
+            <span class="text-xs font-medium text-emerald-600">Skor CS ≥ 4.0</span>
+          </div>
+          <p class="text-xs text-slate-500 mt-1">Responden kategori Puas & Sangat Puas</p>
+        </div>
+      </div>
+
+      <!-- Main Charts Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Bar Chart: Mean per Dimension -->
+        <div class="lg:col-span-2 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-2">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Rata-Rata Skor per Dimensi Variabel</h3>
+              <p class="text-xs text-slate-500">Perbandingan skor rata-rata 6 variabel penelitian (Skala 1–5)</p>
+            </div>
+            <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 self-start">Live Sync</span>
+          </div>
+          <div class="relative h-72 w-full">
+            <canvas id="chart-dimensions"></canvas>
+          </div>
+        </div>
+
+        <!-- Item Distribution Selector Chart -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col">
+          <div class="mb-3">
+            <h3 class="text-base font-bold text-slate-900">Sebaran Jawaban per Item</h3>
+            <p class="text-xs text-slate-500 mb-3">Pilih kode pernyataan untuk melihat frekuensi skala 1–5</p>
+            <select id="item-selector" onchange="renderItemChart()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-800 focus:border-shopee-500 focus:ring-2 focus:ring-shopee-500/20 outline-none">
+              <!-- Populated by JS -->
+            </select>
+          </div>
+          <p id="selected-item-text" class="text-xs italic text-slate-600 bg-shopee-50/70 border border-shopee-100 rounded-xl p-2.5 mb-3">
+            "Paket saya tiba sesuai estimasi waktu yang diberikan."
+          </p>
+          <div class="relative flex-1 min-h-[200px] w-full">
+            <canvas id="chart-item-dist"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Demographic Charts Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900 mb-1">Jenis Kelamin (JK)</h3>
+          <p class="text-xs text-slate-500 mb-3">Proporsi responden laki-laki & perempuan</p>
+          <div class="relative h-52 w-full">
+            <canvas id="chart-jk"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900 mb-1">Kelompok Usia</h3>
+          <p class="text-xs text-slate-500 mb-3">Distribusi rentang usia responden</p>
+          <div class="relative h-52 w-full">
+            <canvas id="chart-usia"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900 mb-1">Pekerjaan Responden</h3>
+          <p class="text-xs text-slate-500 mb-3">Latar belakang profesi responden</p>
+          <div class="relative h-52 w-full">
+            <canvas id="chart-pekerjaan"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900 mb-1">Pengeluaran per Bulan</h3>
+          <p class="text-xs text-slate-500 mb-3">Kategori pengeluaran bulanan</p>
+          <div class="relative h-52 w-full">
+            <canvas id="chart-pengeluaran"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm sm:col-span-2">
+          <h3 class="text-sm font-bold text-slate-900 mb-1">Frekuensi Paket SPX (3 Bulan Terakhir)</h3>
+          <p class="text-xs text-slate-500 mb-3">Intensitas penerimaan paket melalui Shopee Express</p>
+          <div class="relative h-52 w-full">
+            <canvas id="chart-frekuensi"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: KELOLA & EDIT DATA RESPONDEN (SPREADSHEET + FULL MODAL EDIT)   -->
+    <!-- ===================================================================== -->
+    <section id="panel-data" class="tab-panel hidden space-y-4">
+      <!-- Action Toolbar -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Data & Editor Jawaban Responden</h2>
+            <p class="text-xs text-slate-500">Klik langsung pada sel angka untuk mengedit cepat, atau klik tombol <strong>Edit Form</strong> untuk mengubah seluruh jawaban secara visual.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="exportCSV('code')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold shadow-sm transition">
+              Export CSV (Angka)
+            </button>
+            <button onclick="exportCSV('label')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
+              Export CSV (Label)
+            </button>
+            <button onclick="reNumberRespondents()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition" title="Urutkan ulang nomor 1 sampai N">
+              Urutkan Nomor
+            </button>
+            <button onclick="openResetConfirmModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition">
+              Reset Awal (144)
+            </button>
+          </div>
+        </div>
+
+        <!-- Filters & Display Mode -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-2 border-t border-slate-100">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">Cari No. Responden</label>
+            <input type="text" id="filter-search" oninput="renderTable()" placeholder="Contoh: 1, 25, 144..." class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs focus:border-shopee-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">Filter Jenis Kelamin</label>
+            <select id="filter-jk" onchange="renderTable()" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs bg-white focus:border-shopee-500 outline-none">
+              <option value="">Semua JK</option>
+              <option value="1">1 - Laki-laki</option>
+              <option value="2">2 - Perempuan</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">Filter Usia</label>
+            <select id="filter-usia" onchange="renderTable()" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs bg-white focus:border-shopee-500 outline-none">
+              <option value="">Semua Usia</option>
+              <option value="1">1 - 17-22 tahun</option>
+              <option value="2">2 - 23-28 tahun</option>
+              <option value="3">3 - 29-34 tahun</option>
+              <option value="4">4 - &gt;34 tahun</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">Filter Pekerjaan</label>
+            <select id="filter-pekerjaan" onchange="renderTable()" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs bg-white focus:border-shopee-500 outline-none">
+              <option value="">Semua Pekerjaan</option>
+              <option value="1">1 - Pegawai swasta</option>
+              <option value="2">2 - Mahasiswa</option>
+              <option value="3">3 - PNS</option>
+              <option value="4">4 - Wiraswasta</option>
+              <option value="5">5 - Lainnya</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">Mode Tampilan Sel</label>
+            <div class="flex rounded-xl bg-slate-100 p-1">
+              <button onclick="setViewMode('code')" id="view-mode-code" class="flex-1 py-1 text-xs font-semibold rounded-lg bg-white text-shopee-600 shadow-sm transition">
+                Kode Angka
+              </button>
+              <button onclick="setViewMode('label')" id="view-mode-label" class="flex-1 py-1 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition">
+                Teks Label
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Data Table Container -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto custom-scrollbar max-h-[65vh]">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="bg-slate-800 text-white sticky top-0 z-20">
+              <tr id="table-head-row">
+                <!-- Populated by JS -->
+              </tr>
+            </thead>
+            <tbody id="table-body" class="divide-y divide-slate-200">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+        <div class="bg-slate-50 px-4 py-3 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600">
+          <div id="table-info-text">Menampilkan 144 dari 144 responden</div>
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-shopee-500"></span> Klik sel angka untuk ubah langsung</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: FORMULIR KUESIONER PUBLIK                                      -->
+    <!-- ===================================================================== -->
+    <section id="panel-form" class="tab-panel max-w-3xl mx-auto space-y-6">
+      <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
+        <div class="h-3 bg-gradient-to-r from-shopee-500 via-orange-500 to-amber-500"></div>
+        <div class="p-6 sm:p-8">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-shopee-50 text-shopee-600">Kuesioner Penelitian</span>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">Nomor Responden Berikutnya: #<span id="public-form-next-no">145</span></span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Kuesioner Kualitas Layanan dan Loyalitas Pelanggan Shopee Express (SPX)</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+            Yth. Bapak/Ibu/Saudara/i Responden,<br />
+            Kuesioner ini disusun oleh <strong>Kelompok 1 LPI 3D Pagi</strong> untuk mengevaluasi pengalaman layanan pengiriman <strong>Shopee Express (SPX)</strong>. Seluruh jawaban bersifat rahasia dan digunakan hanya untuk keperluan akademik.
+          </p>
+        </div>
+      </div>
+
+      <!-- Success State -->
+      <div id="public-form-success" class="hidden bg-white rounded-2xl p-8 border border-emerald-200 shadow-sm text-center space-y-4">
+        <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900">Terima Kasih! Jawaban Anda Telah Tersimpan</h3>
+        <p id="public-success-detail" class="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">
+          Data responden baru telah ditambahkan dan seluruh angka rata-rata serta grafik telah diperbarui secara otomatis.
+        </p>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <button onclick="resetPublicForm()" class="px-4 py-2 rounded-xl bg-shopee-500 hover:bg-shopee-600 text-white text-xs font-semibold transition">
+            Isi Kuesioner Lagi
+          </button>
+          <button onclick="switchTab('dashboard')" class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
+            Lihat Ringkasan & Grafik
+          </button>
+          <button onclick="switchTab('data')" class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
+            Lihat Tabel Data
+          </button>
+        </div>
+      </div>
+
+      <!-- Screened Out State -->
+      <div id="public-form-screened-out" class="hidden bg-white rounded-2xl p-8 border border-amber-200 shadow-sm text-center space-y-4">
+        <div class="w-14 h-14 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900">Mohon Maaf, Kriteria Responden Belum Terpenuhi</h3>
+        <p class="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">
+          Kuesioner ini dikhususkan bagi pengguna yang pernah berbelanja di Shopee dan menerima minimal 5 paket melalui Shopee Express (SPX) dalam 3 bulan terakhir.
+        </p>
+        <button onclick="resetPublicForm()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition">
+          Ulangi Pengisian
+        </button>
+      </div>
+
+      <!-- Actual Survey Form -->
+      <form id="public-survey-form" onsubmit="handlePublicFormSubmit(event)" class="space-y-6">
+        <!-- Section 1: Pertanyaan Saringan -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5">
+          <div class="border-b border-slate-100 pb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-shopee-500">Bagian 1</span>
+            <h3 class="text-base font-bold text-slate-900">Pertanyaan Saringan</h3>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <p class="text-sm font-semibold text-slate-800 mb-2">1. Apakah Anda pernah berbelanja di Shopee? <span class="text-shopee-500">*</span></p>
+              <div class="grid grid-cols-2 gap-3">
+                <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-shopee-50/40 transition">
+                  <input type="radio" name="pub_saringan1" value="Ya" required onchange="checkPublicScreening()" class="text-shopee-500 focus:ring-shopee-500" />
+                  <span class="text-sm font-medium">Ya</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-rose-50/40 transition">
+                  <input type="radio" name="pub_saringan1" value="Tidak" required onchange="checkPublicScreening()" class="text-shopee-500 focus:ring-shopee-500" />
+                  <span class="text-sm font-medium">Tidak</span>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <p class="text-sm font-semibold text-slate-800 mb-2">2. Apakah dalam 3 bulan terakhir Anda menerima minimal 5 paket lewat Shopee Express (SPX)? <span class="text-shopee-500">*</span></p>
+              <div class="grid grid-cols-2 gap-3">
+                <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-shopee-50/40 transition">
+                  <input type="radio" name="pub_saringan2" value="Ya" required onchange="checkPublicScreening()" class="text-shopee-500 focus:ring-shopee-500" />
+                  <span class="text-sm font-medium">Ya</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-rose-50/40 transition">
+                  <input type="radio" name="pub_saringan2" value="Tidak" required onchange="checkPublicScreening()" class="text-shopee-500 focus:ring-shopee-500" />
+                  <span class="text-sm font-medium">Tidak</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2: Profil Responden -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5">
+          <div class="border-b border-slate-100 pb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-shopee-500">Bagian 2</span>
+            <h3 class="text-base font-bold text-slate-900">Profil Responden</h3>
+          </div>
+          <div id="public-demographics-container" class="space-y-5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Section 3: 24 Likert Questions -->
+        <div id="public-likert-container" class="space-y-6">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="flex items-center justify-between pt-2 pb-8">
+          <button type="reset" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-600 transition">
+            Kosongkan Form
+          </button>
+          <button type="submit" class="px-6 py-3 rounded-xl bg-shopee-500 hover:bg-shopee-600 text-white text-sm font-bold shadow-md shadow-shopee-500/20 transition">
+            Kirim Kuesioner
+          </button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p class="font-semibold text-slate-700">Dibuat oleh Kelompok 1 LPI 3D Pagi</p>
+      <p>Kuesioner Kualitas Layanan dan Loyalitas Pelanggan Shopee Express (SPX)</p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: EDIT RESPONDEN LENGKAP                                       -->
+  <!-- ===================================================================== -->
+  <div id="edit-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <div>
+          <h3 id="edit-modal-title" class="text-base font-bold">Edit Jawaban Responden #1</h3>
+          <p class="text-xs text-slate-300">Ubah profil maupun skor pernyataan 1–5 lalu simpan</p>
+        </div>
+        <button onclick="closeEditModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <form id="modal-respondent-form" onsubmit="saveRespondentModal(event)" class="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-6">
+        <input type="hidden" id="modal-edit-index" value="-1" />
+
+        <!-- Screening & No -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nomor Responden</label>
+            <input type="number" id="modal-no" min="1" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold focus:border-shopee-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Saringan 1 (Belanja Shopee)</label>
+            <select id="modal-saringan1" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold focus:border-shopee-500 outline-none">
+              <option value="Ya">Ya</option>
+              <option value="Tidak">Tidak</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Saringan 2 (Min. 5 Paket SPX)</label>
+            <select id="modal-saringan2" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold focus:border-shopee-500 outline-none">
+              <option value="Ya">Ya</option>
+              <option value="Tidak">Tidak</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Demographics -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-shopee-600 mb-3">Profil Responden</h4>
+          <div id="modal-demographics-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- 24 Likert Items -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-shopee-600">Jawaban Pernyataan (Skala 1–5)</h4>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] text-slate-500">Isi cepat semua:</span>
+              <button type="button" onclick="quickFillModalLikert(3)" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold">3</button>
+              <button type="button" onclick="quickFillModalLikert(4)" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold">4</button>
+              <button type="button" onclick="quickFillModalLikert(5)" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold">5</button>
+            </div>
+          </div>
+          <div id="modal-likert-list" class="space-y-4">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </form>
+
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2.5">
+        <button type="button" onclick="closeEditModal()" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700 transition">
+          Batal
+        </button>
+        <button type="submit" form="modal-respondent-form" class="px-5 py-2 rounded-xl bg-shopee-500 hover:bg-shopee-600 text-white text-xs font-bold shadow-sm transition">
+          Simpan Perubahan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: KONFIRMASI RESET / HAPUS (NO NATIVE ALERT/CONFIRM)           -->
+  <!-- ===================================================================== -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <h3 id="confirm-modal-title" class="text-base font-bold text-slate-900">Konfirmasi Tindakan</h3>
+      <p id="confirm-modal-desc" class="text-xs text-slate-600 leading-relaxed">Apakah Anda yakin?</p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">Batal</button>
+        <button id="confirm-modal-action-btn" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. EXACT EMBEDDED INITIAL DATASET (144 RESPONDENTS)
+    const INITIAL_DATA = {
+      cols: ["No","JK","Usia","Pekerjaan","Pengeluaran","Frekuensi","DT1","DT2","DT3","DT4","SC1","SC2","SC3","SC4","OA1","OA2","OA3","OA4","ODH1","ODH2","ODH3","ODH4","CS1","CS2","CS3","CS4","CL1","CL2","CL3","CL4"],
+      rows: [
+        [1,1,4,3,3,3,2,3,2,2,3,2,3,4,3,3,3,3,2,3,3,3,2,2,2,3,3,3,4,3],
+        [2,1,1,2,2,3,4,4,4,2,4,2,3,4,3,4,4,3,4,3,4,4,3,2,3,3,2,2,3,3],
+        [3,1,4,2,4,2,3,3,2,4,4,4,4,4,5,4,3,5,4,3,2,4,4,4,4,5,5,5,4,4],
+        [4,2,1,1,4,3,4,3,4,3,3,3,4,4,4,3,2,3,3,4,3,3,4,4,3,4,4,2,3,3],
+        [5,1,2,1,2,2,4,4,4,4,4,5,5,4,3,4,3,4,4,5,4,5,4,5,4,4,4,4,3,5],
+        [6,2,1,1,3,2,3,3,3,3,4,3,4,3,3,3,3,3,2,3,3,3,3,3,3,4,3,3,3,2],
+        [7,1,1,1,2,3,2,3,3,4,3,3,3,3,4,2,3,3,3,3,3,2,3,4,3,4,4,4,3,3],
+        [8,1,1,4,1,2,3,2,3,2,3,3,3,4,2,2,2,3,2,3,3,4,3,4,2,3,3,2,2,2],
+        [9,1,1,1,2,1,4,4,4,4,4,3,3,3,5,4,5,4,5,3,3,3,4,5,4,4,4,4,3,4],
+        [10,1,3,2,3,2,4,3,3,3,3,3,4,4,4,4,3,4,4,4,4,4,4,3,4,2,3,3,3,3],
+        [11,1,4,1,2,3,4,4,4,5,5,5,4,4,4,5,4,5,5,5,4,5,5,5,5,5,4,5,4,4],
+        [12,1,1,1,3,1,4,4,4,4,5,4,4,4,4,4,5,4,3,5,4,4,4,4,4,4,3,4,4,4],
+        [13,1,4,3,1,1,5,4,4,3,4,4,3,4,4,4,4,3,3,2,4,4,4,4,4,4,4,3,3,3],
+        [14,1,4,1,1,3,4,4,5,4,5,4,4,4,4,5,4,3,4,4,4,4,5,5,5,5,4,4,4,4],
+        [15,2,4,2,3,2,3,1,3,4,4,3,4,4,3,3,3,2,3,3,3,4,5,4,4,3,4,4,4,4],
+        [16,1,1,4,4,1,3,3,4,3,4,4,4,5,4,4,3,4,4,4,3,3,5,5,5,4,5,4,4,4],
+        [17,2,1,5,3,1,4,4,4,3,3,4,4,4,3,3,3,4,4,4,4,3,4,3,4,4,4,3,4,3],
+        [18,2,1,2,3,3,4,4,4,4,4,3,4,3,4,4,4,3,3,4,4,3,2,3,3,3,3,3,4,2],
+        [19,2,3,1,1,2,5,5,4,4,5,5,5,4,4,4,4,5,5,5,5,5,4,5,4,5,4,4,5,5],
+        [20,2,4,5,4,2,4,3,4,3,3,3,4,3,4,3,4,3,4,4,3,3,3,3,1,3,4,2,3,3],
+        [21,1,2,1,4,3,4,5,5,5,4,4,4,4,5,5,5,4,4,4,4,4,4,5,5,4,5,4,3,4],
+        [22,1,1,2,2,3,4,3,4,4,4,3,3,4,4,4,3,3,4,4,5,4,3,4,4,3,4,4,4,4],
+        [23,1,2,4,2,3,5,5,4,4,3,3,4,4,4,4,5,5,5,5,5,5,4,4,3,4,4,4,3,3],
+        [24,1,1,1,1,1,4,4,4,4,4,4,4,3,4,3,4,4,3,4,5,5,4,4,3,4,4,4,4,4],
+        [25,1,3,2,3,2,3,4,4,5,3,3,3,3,4,4,3,4,4,3,3,4,3,3,2,2,3,3,3,3],
+        [26,2,3,1,3,1,4,3,3,3,3,3,3,2,4,3,2,2,4,2,4,3,2,4,4,4,3,3,4,3],
+        [27,1,2,2,2,1,3,4,3,4,3,3,3,2,4,3,3,4,3,4,3,4,4,5,4,4,4,5,3,4],
+        [28,1,3,3,3,2,4,4,4,5,5,3,2,3,3,3,3,4,3,3,4,3,3,5,4,3,2,4,3,3],
+        [29,2,1,4,2,1,4,3,2,2,5,5,4,5,5,3,3,3,4,4,4,3,4,4,4,3,4,5,5,5],
+        [30,1,2,5,1,1,2,3,1,2,2,3,2,3,2,2,2,2,2,2,3,2,2,2,2,2,3,1,3,2],
+        [31,1,1,3,1,1,4,3,4,3,5,5,5,4,5,5,5,4,4,5,5,5,4,5,5,5,5,5,4,5],
+        [32,2,3,2,3,3,3,3,4,3,4,4,2,2,3,3,3,3,3,4,4,4,3,3,3,4,3,3,3,4],
+        [33,1,3,2,3,2,3,3,3,4,4,4,4,4,3,4,4,4,3,5,5,5,3,3,4,3,3,3,3,3],
+        [34,2,1,1,1,3,3,3,2,4,5,4,3,4,4,3,4,3,3,3,3,3,5,5,5,5,5,5,4,5],
+        [35,1,1,2,4,2,4,5,5,4,4,4,4,3,5,5,4,4,4,4,5,4,3,3,5,3,3,3,4,4],
+        [36,1,1,1,1,1,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],
+        [37,1,4,1,4,1,3,4,3,4,4,3,3,4,3,3,3,3,3,4,3,4,3,4,4,4,4,5,4,4],
+        [38,1,2,2,4,2,5,5,4,4,5,4,5,4,5,5,5,5,5,5,5,5,4,4,3,4,5,4,4,4],
+        [39,2,2,2,3,3,5,5,3,4,3,3,3,2,4,4,3,3,3,4,2,2,3,3,3,3,4,3,2,3],
+        [40,1,2,2,3,3,4,3,3,3,3,4,3,3,3,4,3,3,3,3,3,3,4,4,3,3,4,3,3,4],
+        [41,2,1,3,1,2,4,5,4,4,5,4,4,5,3,5,4,5,5,5,5,4,4,5,4,5,4,3,3,3],
+        [42,1,2,1,1,3,4,3,3,4,4,4,4,4,3,3,4,4,4,4,2,4,4,2,5,4,4,4,4,4],
+        [43,1,4,4,3,1,4,4,4,4,5,4,3,3,4,3,3,3,3,4,4,4,3,3,3,4,4,4,3,4],
+        [44,2,2,2,1,1,3,4,4,5,4,4,5,5,5,5,5,5,5,4,4,5,5,5,5,5,3,4,5,4],
+        [45,2,2,5,4,2,4,3,3,3,3,4,5,3,4,5,4,4,5,3,4,4,4,4,3,4,4,5,5,4],
+        [46,2,1,2,2,1,3,4,3,3,4,4,5,4,3,3,3,4,5,5,5,5,3,3,4,3,4,3,4,3],
+        [47,2,1,1,3,2,4,5,3,4,5,3,4,4,4,3,4,4,5,4,3,4,2,4,4,4,4,4,4,3],
+        [48,1,3,1,1,3,5,3,4,5,4,4,5,4,4,3,3,4,4,3,3,4,5,5,5,5,4,5,5,5],
+        [49,2,1,1,4,2,4,2,4,4,3,5,4,3,3,3,3,2,4,4,4,4,3,3,4,3,3,3,4,3],
+        [50,1,1,2,1,2,4,3,3,3,4,3,3,3,4,4,4,4,3,3,3,3,4,4,4,5,5,3,4,3],
+        [51,1,3,3,4,2,4,2,3,3,5,3,5,5,3,4,5,4,4,4,4,3,4,4,3,3,4,3,4,4],
+        [52,2,2,1,3,3,3,4,4,4,4,4,3,4,3,5,4,4,4,4,5,4,3,3,3,4,2,3,3,3],
+        [53,1,3,5,4,3,3,4,2,3,3,3,2,3,3,3,3,2,2,3,2,2,2,4,2,3,3,3,4,2],
+        [54,1,1,4,4,3,2,2,1,2,2,3,3,2,2,3,3,3,2,2,4,3,2,2,2,2,2,2,2,1],
+        [55,1,1,1,4,3,5,5,5,5,5,5,5,5,4,4,5,5,4,4,5,4,5,5,5,5,5,5,5,4],
+        [56,1,1,2,2,1,4,3,3,4,3,3,3,3,3,2,4,3,3,4,4,3,4,3,3,3,5,3,4,4],
+        [57,2,2,2,4,1,5,4,4,3,5,5,5,5,4,4,4,3,4,5,4,5,5,4,4,3,4,5,5,5],
+        [58,2,2,1,4,1,4,5,4,5,4,3,3,4,3,3,4,3,3,3,3,4,4,4,2,2,3,4,4,2],
+        [59,1,2,2,1,2,2,3,3,3,3,2,2,2,3,3,2,3,3,3,2,2,3,2,3,3,2,1,3,2],
+        [60,2,1,1,1,2,3,3,3,3,4,2,4,4,3,3,3,4,3,3,2,4,4,3,4,3,4,3,3,4],
+        [61,2,2,5,4,2,4,4,4,4,4,4,4,5,4,3,4,4,4,4,4,4,4,5,4,5,4,4,4,4],
+        [62,1,1,2,1,1,3,5,4,4,3,2,2,1,2,3,3,1,3,3,3,2,2,3,3,2,4,3,3,5],
+        [63,2,3,4,3,3,4,3,3,5,4,4,3,4,4,4,4,4,4,3,4,2,4,5,5,4,4,4,4,5],
+        [64,1,3,4,1,3,4,4,4,4,3,4,4,4,4,4,4,4,5,5,5,4,4,4,3,4,3,3,3,3],
+        [65,1,3,4,2,3,4,3,4,4,4,4,2,4,3,4,4,5,4,4,4,3,4,5,4,4,3,3,4,4],
+        [66,2,3,2,3,3,5,4,4,5,5,5,5,5,5,3,4,4,5,5,3,4,5,4,4,5,5,4,4,4],
+        [67,1,1,1,3,3,4,4,4,3,3,3,3,4,3,4,4,3,4,3,4,4,5,4,4,3,4,4,4,4],
+        [68,2,3,1,2,3,3,3,2,2,4,4,3,4,3,4,4,4,3,4,3,4,5,4,3,4,3,4,3,3],
+        [69,1,1,2,2,2,3,4,4,4,4,4,4,4,4,5,4,4,5,4,4,5,4,5,2,4,3,4,4,2],
+        [70,1,3,1,1,1,3,4,5,3,5,5,5,4,5,4,4,5,4,4,5,4,3,4,4,5,4,5,5,4],
+        [71,2,3,3,2,3,4,4,4,4,5,4,4,5,3,3,3,3,3,3,5,4,3,4,5,4,5,4,4,4],
+        [72,1,1,5,3,3,2,3,3,3,5,3,5,4,4,3,2,3,4,4,3,3,3,4,3,3,3,3,3,4],
+        [73,1,1,1,4,3,5,4,5,5,3,3,3,4,4,5,3,4,4,4,3,3,4,3,3,3,3,4,4,4],
+        [74,1,3,1,4,1,5,4,4,3,5,4,4,5,4,4,4,5,4,4,4,4,5,4,4,5,4,5,4,4],
+        [75,1,4,1,1,3,4,4,5,5,4,3,4,4,4,4,3,5,4,4,4,4,3,4,4,4,4,3,4,4],
+        [76,2,3,1,4,2,5,5,4,4,5,3,4,4,4,3,4,4,3,4,3,4,4,5,4,4,4,4,4,4],
+        [77,1,2,1,3,2,4,4,3,3,3,4,4,3,4,4,4,4,3,4,3,4,3,3,3,4,4,4,4,4],
+        [78,1,4,2,2,3,4,4,3,4,5,5,5,5,3,4,4,4,4,5,4,5,4,4,5,4,5,5,5,5],
+        [79,1,4,3,3,2,4,4,4,5,5,5,5,4,5,4,4,4,5,4,4,3,4,5,5,5,5,5,5,4],
+        [80,2,4,1,1,3,4,5,4,4,4,4,4,4,4,4,5,5,4,5,4,4,5,5,5,3,4,4,4,3],
+        [81,2,3,1,1,2,4,4,4,4,4,4,4,3,3,3,3,3,4,2,3,3,4,4,4,3,3,4,4,3],
+        [82,2,2,2,2,1,4,4,5,4,5,5,4,4,4,4,5,5,5,4,4,4,5,4,5,4,5,4,5,5],
+        [83,1,1,5,4,1,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,3,5,5,5,5,5,5],
+        [84,1,1,1,2,3,4,3,4,4,4,3,4,3,3,4,3,3,2,4,3,3,3,4,4,4,3,3,4,4],
+        [85,1,1,2,4,3,4,5,4,4,4,4,4,4,4,5,3,3,4,3,4,4,4,3,4,4,3,4,4,4],
+        [86,1,2,2,1,1,4,4,5,4,4,4,4,3,4,4,4,3,4,4,4,5,4,4,4,4,3,3,3,5],
+        [87,1,1,3,1,3,3,1,3,2,2,2,2,3,3,4,3,4,2,3,2,3,3,2,3,3,1,2,2,3],
+        [88,2,2,1,1,1,3,3,3,3,1,2,3,2,2,2,3,2,4,2,2,2,3,3,2,3,3,2,2,2],
+        [89,2,3,3,2,1,3,3,4,4,3,3,4,4,4,4,3,4,4,4,4,4,3,4,3,4,3,3,4,4],
+        [90,2,2,3,2,1,5,5,5,4,4,3,3,4,4,4,3,4,4,3,4,3,3,3,4,4,4,3,3,5],
+        [91,1,1,1,1,2,2,3,2,3,2,3,3,3,3,2,3,4,2,2,3,2,2,2,2,2,2,1,2,2],
+        [92,2,2,2,2,1,3,2,3,2,4,4,4,4,3,3,4,3,3,4,3,4,3,2,3,2,3,3,2,2],
+        [93,1,2,1,1,3,3,3,2,4,5,4,4,5,4,5,4,4,4,4,3,4,3,3,3,4,4,4,4,5],
+        [94,2,4,1,2,3,3,3,3,4,2,2,2,2,2,3,3,4,3,2,3,3,2,1,3,2,2,2,3,3],
+        [95,2,3,1,1,3,1,2,2,2,3,3,3,3,2,2,3,2,3,3,2,4,3,3,3,4,2,3,3,2],
+        [96,1,3,1,2,2,4,3,4,4,4,3,4,4,3,3,4,3,4,3,3,4,4,3,3,4,5,4,4,4],
+        [97,1,2,1,3,1,2,3,3,3,3,3,4,3,2,4,2,2,3,3,3,2,3,3,3,3,4,4,4,4],
+        [98,2,4,1,2,1,3,3,4,3,2,2,3,3,3,3,3,4,2,3,3,1,3,3,3,3,4,4,4,3],
+        [99,1,2,2,1,2,3,4,4,4,5,5,4,5,4,3,5,4,5,5,4,5,4,4,4,4,4,3,5,4],
+        [100,2,3,2,3,1,4,4,3,4,4,4,3,3,3,2,3,3,5,3,4,4,4,4,4,4,4,4,4,5],
+        [101,1,1,4,4,3,5,4,5,5,3,3,3,4,5,5,5,5,5,4,5,4,4,4,5,4,4,3,4,3],
+        [102,1,1,1,3,1,3,4,4,3,3,4,4,3,3,4,3,3,4,4,4,4,4,3,4,4,3,3,3,3],
+        [103,2,2,2,3,3,4,3,4,5,4,4,4,4,4,4,5,5,5,5,5,5,4,4,3,3,3,3,4,4],
+        [104,1,2,1,2,2,5,4,5,5,3,3,2,1,4,4,5,4,3,3,2,3,2,3,4,2,3,3,3,3],
+        [105,1,3,3,1,3,5,5,5,4,5,5,5,5,5,4,5,5,4,5,5,5,4,4,4,5,5,3,4,4],
+        [106,2,3,1,4,3,4,5,5,5,3,3,4,3,4,5,4,5,3,4,4,3,4,4,3,4,4,5,4,4],
+        [107,2,2,1,1,2,4,5,5,5,4,4,5,4,5,4,4,4,5,4,5,5,4,3,4,4,3,3,3,3],
+        [108,1,3,2,2,1,4,4,3,4,5,5,5,5,3,4,4,4,5,5,4,5,4,3,4,4,4,4,4,4],
+        [109,1,2,3,4,2,3,3,4,4,3,4,3,3,4,3,4,3,2,2,2,3,4,4,4,4,4,3,3,5],
+        [110,1,2,3,1,1,4,3,4,4,4,4,3,5,4,4,3,5,4,3,4,4,4,5,4,4,5,5,3,4],
+        [111,2,3,3,2,1,4,5,3,4,5,5,5,4,4,4,5,4,5,4,5,5,4,5,5,5,4,5,5,5],
+        [112,1,4,3,4,3,3,2,4,3,4,4,5,4,4,4,3,3,5,4,4,4,3,4,4,4,4,4,4,5],
+        [113,1,2,1,1,3,3,4,4,4,3,3,4,4,4,4,3,4,4,4,4,3,4,4,3,3,4,3,3,3],
+        [114,2,3,1,2,2,3,4,3,3,5,4,5,4,3,3,3,2,4,4,4,4,4,4,4,4,4,4,5,4],
+        [115,1,2,3,2,2,5,4,3,4,3,3,3,4,4,4,3,3,3,3,3,3,3,4,3,5,4,3,3,3],
+        [116,1,1,1,3,2,4,4,4,4,3,3,3,3,3,3,4,3,4,3,3,4,3,2,4,3,3,4,4,3],
+        [117,2,4,1,1,3,4,5,3,4,4,3,3,3,3,3,5,3,3,3,4,3,4,4,4,5,4,4,4,4],
+        [118,1,1,1,1,3,5,5,5,5,5,4,5,5,5,5,4,5,5,4,5,5,5,5,5,5,4,5,4,5],
+        [119,1,1,1,3,2,3,3,3,2,4,2,3,3,3,3,4,3,3,3,4,4,3,3,3,3,2,3,2,2],
+        [120,1,4,3,2,1,4,4,3,2,4,5,4,4,4,4,4,5,4,4,4,4,3,4,4,4,4,4,3,4],
+        [121,1,1,2,2,2,4,4,4,3,4,4,4,4,5,5,5,5,4,5,4,5,4,4,3,3,3,3,4,3],
+        [122,2,4,2,2,2,5,5,5,5,5,4,4,4,5,5,5,3,5,5,5,4,4,4,4,4,5,4,4,5],
+        [123,2,1,2,3,3,5,4,5,5,4,5,4,5,5,4,4,5,4,4,3,5,5,5,4,4,5,4,5,5],
+        [124,1,1,5,4,1,4,5,5,5,5,5,5,5,5,5,5,5,4,5,5,5,5,5,4,5,5,5,5,5],
+        [125,1,4,2,3,3,3,3,4,4,4,3,3,4,3,4,3,4,3,4,3,2,3,4,4,5,4,5,4,4],
+        [126,1,4,2,3,2,2,3,3,3,5,4,3,4,2,3,4,2,4,4,4,3,2,3,3,2,4,4,3,4],
+        [127,1,1,2,2,3,4,4,3,3,4,4,3,4,3,5,4,5,3,4,2,3,4,4,4,4,3,4,2,3],
+        [128,1,3,1,1,2,4,4,5,4,4,5,5,4,3,4,4,4,5,4,4,5,5,5,4,5,3,4,4,5],
+        [129,2,4,1,2,3,3,4,3,3,3,5,4,3,4,3,4,3,4,4,4,3,3,2,2,3,4,4,4,3],
+        [130,1,2,5,1,2,4,4,5,4,4,3,3,3,2,3,3,3,3,3,3,4,4,3,3,3,3,5,4,5],
+        [131,2,1,2,1,3,3,4,3,3,3,4,3,3,3,5,3,3,3,3,4,3,3,3,3,3,3,3,3,3],
+        [132,2,1,1,2,2,4,4,3,3,3,4,4,4,5,4,4,5,3,4,4,4,4,3,3,4,4,4,4,3],
+        [133,1,2,1,1,2,4,4,4,4,4,5,5,4,4,4,5,4,5,5,5,3,4,3,3,3,3,5,4,3],
+        [134,2,1,2,2,2,2,3,3,3,3,4,4,4,4,3,4,3,4,2,2,3,4,4,3,3,4,4,5,5],
+        [135,2,4,1,1,2,3,3,3,2,4,4,4,4,3,3,5,4,3,3,4,5,3,3,4,3,3,4,3,4],
+        [136,2,4,1,1,3,5,4,4,4,3,4,4,4,3,5,4,4,5,4,4,4,4,5,4,5,5,5,4,4],
+        [137,1,2,2,1,2,5,5,5,5,4,5,5,4,5,5,5,5,5,5,5,5,5,5,5,5,4,5,4,5],
+        [138,1,2,3,1,3,3,4,3,3,2,3,2,3,3,4,2,2,4,3,3,3,2,4,3,3,4,3,3,4],
+        [139,2,2,2,1,2,3,2,4,4,2,3,3,2,3,4,3,4,4,3,3,3,2,4,3,2,3,3,4,4],
+        [140,2,4,1,2,1,4,4,4,4,3,5,4,3,2,2,3,3,4,3,4,3,4,4,4,3,4,4,3,4],
+        [141,2,2,2,2,2,3,4,4,4,3,3,3,4,3,3,4,4,4,3,3,4,4,4,4,5,4,3,4,5],
+        [142,1,1,1,2,2,3,3,4,3,4,4,3,2,4,3,3,4,3,4,3,2,3,3,3,4,4,3,4,3],
+        [143,1,1,2,2,3,4,5,3,4,4,3,5,2,4,4,3,4,4,5,4,4,4,3,3,4,5,4,4,4],
+        [144,1,4,2,1,3,3,4,4,4,4,3,2,3,3,3,3,3,3,3,3,2,3,2,3,2,2,2,2,2]
+      ]
+    };
+
+    // 2. LABEL MAPPINGS & QUESTIONNAIRE METADATA
+    const LABELS = {
+      JK: { 1: "Laki-laki", 2: "Perempuan" },
+      Usia: { 1: "17-22 tahun", 2: "23-28 tahun", 3: "29-34 tahun", 4: ">34 tahun" },
+      Pekerjaan: { 1: "Pegawai swasta", 2: "Mahasiswa", 3: "PNS", 4: "Wiraswasta", 5: "Lainnya" },
+      Pengeluaran: { 1: "Rp2-5 juta", 2: "Rp5-9 juta", 3: "Rp9-13 juta", 4: ">Rp13 juta" },
+      Frekuensi: { 1: "5-7 kali", 2: "8-10 kali", 3: ">10 kali" },
+      Likert: {
+        1: "Sangat Tidak Setuju",
+        2: "Tidak Setuju",
+        3: "Netral",
+        4: "Setuju",
+        5: "Sangat Setuju"
+      }
+    };
+
+    const DEMO_FIELDS = [
+      { key: "JK", label: "Jenis Kelamin", options: LABELS.JK },
+      { key: "Usia", label: "Usia", options: LABELS.Usia },
+      { key: "Pekerjaan", label: "Pekerjaan", options: LABELS.Pekerjaan },
+      { key: "Pengeluaran", label: "Pengeluaran per bulan", options: LABELS.Pengeluaran },
+      { key: "Frekuensi", label: "Frekuensi menerima paket SPX dalam 3 bulan terakhir", options: LABELS.Frekuensi }
+    ];
+
+    const DIMENSIONS = [
+      {
+        code: "DT",
+        name: "Waktu Pengiriman",
+        items: [
+          { code: "DT1", text: "Paket saya tiba sesuai estimasi waktu yang diberikan." },
+          { code: "DT2", text: "Lama pengiriman SPX tergolong cepat." },
+          { code: "DT3", text: "SPX jarang terlambat mengantar paket saya." },
+          { code: "DT4", text: "SPX tetap mengantar tepat waktu saat pesanan ramai, misalnya saat promo." }
+        ]
+      },
+      {
+        code: "SC",
+        name: "Biaya Kirim",
+        items: [
+          { code: "SC1", text: "Biaya kirim SPX terjangkau." },
+          { code: "SC2", text: "Biaya kirim SPX sebanding dengan kualitas layanannya." },
+          { code: "SC3", text: "Biaya kirim SPX bersaing dibandingkan jasa ekspedisi lain." },
+          { code: "SC4", text: "Promo gratis ongkir membuat pengiriman dengan SPX menguntungkan." }
+        ]
+      },
+      {
+        code: "OA",
+        name: "Ketepatan Pesanan",
+        items: [
+          { code: "OA1", text: "Paket yang saya terima sesuai dengan pesanan saya." },
+          { code: "OA2", text: "Jumlah barang dalam paket sesuai dengan yang saya pesan." },
+          { code: "OA3", text: "Paket diantar ke alamat dan penerima yang benar." },
+          { code: "OA4", text: "SPX jarang salah mengirim paket kepada saya." }
+        ]
+      },
+      {
+        code: "ODH",
+        name: "Penanganan Ketidaksesuaian",
+        items: [
+          { code: "ODH1", text: "Saya mudah melaporkan masalah pada paket saya." },
+          { code: "ODH2", text: "Keluhan saya ditanggapi dengan cepat." },
+          { code: "ODH3", text: "Proses pengembalian barang yang salah atau rusak mudah dilakukan." },
+          { code: "ODH4", text: "Solusi yang diberikan atas masalah paket memuaskan." }
+        ]
+      },
+      {
+        code: "CS",
+        name: "Kepuasan",
+        items: [
+          { code: "CS1", text: "Saya puas dengan layanan pengiriman SPX." },
+          { code: "CS2", text: "Layanan SPX sesuai dengan harapan saya." },
+          { code: "CS3", text: "Pengalaman saya menerima paket lewat SPX menyenangkan." },
+          { code: "CS4", text: "Memilih SPX adalah keputusan yang tepat." }
+        ]
+      },
+      {
+        code: "CL",
+        name: "Loyalitas",
+        items: [
+          { code: "CL1", text: "Saya akan terus menggunakan SPX." },
+          { code: "CL2", text: "Saya akan memilih SPX lebih dulu jika tersedia beberapa ekspedisi." },
+          { code: "CL3", text: "Saya akan merekomendasikan SPX kepada teman." },
+          { code: "CL4", text: "Saya tetap memilih SPX walaupun ada tawaran dari ekspedisi lain." }
+        ]
+      }
+    ];
+
+    const ALL_LIKERT_ITEMS = DIMENSIONS.flatMap(d => d.items);
+    const STORAGE_KEY = "spx_kuesioner_respondents_v1";
+
+    // 3. STATE MANAGEMENT
+    let respondents = [];
+    let viewMode = "code"; // 'code' or 'label'
+    let charts = {};
+
+    function buildDefaultRespondents() {
+      return INITIAL_DATA.rows.map(row => {
+        const obj = { saringan1: "Ya", saringan2: "Ya" };
+        INITIAL_DATA.cols.forEach((col, idx) => {
+          obj[col] = row[idx];
+        });
+        return obj;
+      });
+    }
+
+    function loadData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            respondents = parsed;
+            return;
+          }
+        }
+      } catch (e) {
+        console.error("Failed reading localStorage:", e);
+      }
+      respondents = buildDefaultRespondents();
+      saveData();
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(respondents));
+      } catch (e) {
+        showToast("Gagal menyimpan ke browser storage.", "error");
+      }
+      updateHeaderBadge();
+    }
+
+    function updateHeaderBadge() {
+      const badge = document.getElementById("header-count-badge");
+      if (badge) badge.textContent = `${respondents.length} Responden`;
+      const nextNoEl = document.getElementById("public-form-next-no");
+      if (nextNoEl) {
+        const maxNo = respondents.reduce((max, r) => Math.max(max, Number(r.No) || 0), 0);
+        nextNoEl.textContent = maxNo + 1;
+      }
+    }
+
+    // 4. TOAST NOTIFICATION
+    function showToast(message, type = "success") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const bg = type === "error" ? "bg-rose-600" : type === "info" ? "bg-slate-800" : "bg-emerald-600";
+      toast.className = `${bg} text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 pointer-events-auto transition-all duration-300`;
+      toast.innerHTML = `
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(8px)";
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // 5. TAB SWITCHING
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById(`panel-${tabName}`).classList.remove("hidden");
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.remove("bg-shopee-500", "text-white", "shadow-sm");
+        btn.classList.add("text-slate-600", "hover:bg-slate-100");
+      });
+      const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+      activeBtn.classList.remove("text-slate-600", "hover:bg-slate-100");
+      activeBtn.classList.add("bg-shopee-500", "text-white", "shadow-sm");
+
+      if (tabName === "dashboard") {
+        updateDashboard();
+      } else if (tabName === "data") {
+        renderTable();
+      } else if (tabName === "form") {
+        updateHeaderBadge();
+      }
+    }
+
+    // 6. DASHBOARD & CHARTS
+    function initItemSelector() {
+      const select = document.getElementById("item-selector");
+      select.innerHTML = DIMENSIONS.map(dim => `
+        <optgroup label="${dim.name} (${dim.code})">
+          ${dim.items.map(it => `<option value="${it.code}">${it.code} - ${it.text.slice(0, 48)}...</option>`).join("")}
+        </optgroup>
+      `).join("");
+    }
+
+    function updateDashboard() {
+      const n = respondents.length;
+      document.getElementById("kpi-total").textContent = n;
+
+      if (n === 0) {
+        document.getElementById("kpi-mean").textContent = "0.00";
+        document.getElementById("kpi-top-dim").textContent = "-";
+        document.getElementById("kpi-top-dim-score").textContent = "0.00";
+        document.getElementById("kpi-satisfied").textContent = "0%";
+        return;
+      }
+
+      // Calculate dimension means
+      const dimMeans = DIMENSIONS.map(dim => {
+        let sum = 0;
+        let count = 0;
+        respondents.forEach(r => {
+          dim.items.forEach(it => {
+            sum += Number(r[it.code]) || 0;
+            count++;
+          });
+        });
+        return { code: dim.code, name: dim.name, mean: sum / count };
+      });
+
+      const overallMean = dimMeans.reduce((acc, d) => acc + d.mean, 0) / dimMeans.length;
+      document.getElementById("kpi-mean").textContent = overallMean.toFixed(2);
+
+      const topDim = [...dimMeans].sort((a, b) => b.mean - a.mean)[0];
+      document.getElementById("kpi-top-dim").textContent = topDim.name;
+      document.getElementById("kpi-top-dim-score").textContent = topDim.mean.toFixed(2);
+
+      // Satisfied respondents (average CS >= 4)
+      let satisfiedCount = 0;
+      respondents.forEach(r => {
+        const csAvg = (Number(r.CS1) + Number(r.CS2) + Number(r.CS3) + Number(r.CS4)) / 4;
+        if (csAvg >= 4) satisfiedCount++;
+      });
+      document.getElementById("kpi-satisfied").textContent = `${((satisfiedCount / n) * 100).toFixed(1)}%`;
+
+      // Render Dimensions Bar Chart
+      renderChart("chart-dimensions", "bar", {
+        labels: dimMeans.map(d => `${d.name} (${d.code})`),
+        datasets: [{
+          label: "Rata-Rata Skor",
+          data: dimMeans.map(d => Number(d.mean.toFixed(2))),
+          backgroundColor: ["#ee4d2d", "#f97316", "#f59e0b", "#3b82f6", "#10b981", "#8b5cf6"],
+          borderRadius: 8,
+          maxBarThickness: 48
+        }]
+      }, {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { min: 1, max: 5, ticks: { stepSize: 0.5 } }
+        }
+      });
+
+      // Render Item Distribution Chart
+      renderItemChart();
+
+      // Render Demographics
+      renderDemoChart("chart-jk", "JK", LABELS.JK, "doughnut", ["#3b82f6", "#ec4899"]);
+      renderDemoChart("chart-usia", "Usia", LABELS.Usia, "pie", ["#ee4d2d", "#f59e0b", "#10b981", "#6366f1"]);
+      renderDemoChart("chart-pekerjaan", "Pekerjaan", LABELS.Pekerjaan, "bar", ["#0ea5e9", "#ee4d2d", "#8b5cf6", "#10b981", "#64748b"]);
+      renderDemoChart("chart-pengeluaran", "Pengeluaran", LABELS.Pengeluaran, "doughnut", ["#14b8a6", "#f97316", "#3b82f6", "#a855f7"]);
+      renderDemoChart("chart-frekuensi", "Frekuensi", LABELS.Frekuensi, "bar", ["#f59e0b", "#ee4d2d", "#10b981"]);
+    }
+
+    function renderItemChart() {
+      const code = document.getElementById("item-selector").value || "DT1";
+      const found = ALL_LIKERT_ITEMS.find(i => i.code === code);
+      if (found) {
+        document.getElementById("selected-item-text").textContent = `"${found.text}"`;
+      }
+      const counts = [1, 2, 3, 4, 5].map(score =>
+        respondents.filter(r => Number(r[code]) === score).length
+      );
+
+      renderChart("chart-item-dist", "bar", {
+        labels: ["1 (STS)", "2 (TS)", "3 (N)", "4 (S)", "5 (SS)"],
+        datasets: [{
+          label: "Jumlah Responden",
+          data: counts,
+          backgroundColor: ["#ef4444", "#f97316", "#eab308", "#22c55e", "#15803d"],
+          borderRadius: 6
+        }]
+      }, {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+      });
+    }
+
+    function renderDemoChart(canvasId, fieldKey, labelMap, type, colors) {
+      const keys = Object.keys(labelMap);
+      const counts = keys.map(k => respondents.filter(r => String(r[fieldKey]) === String(k)).length);
+      const labels = keys.map(k => labelMap[k]);
+
+      const options = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            display: type !== "bar",
+            position: "bottom",
+            labels: { boxWidth: 12, font: { size: 11 } }
+          }
+        }
+      };
+
+      if (type === "bar") {
+        options.scales = { y: { beginAtZero: true, ticks: { precision: 0 } } };
+      }
+
+      renderChart(canvasId, type, {
+        labels,
+        datasets: [{
+          label: "Responden",
+          data: counts,
+          backgroundColor: colors,
+          borderRadius: type === "bar" ? 6 : 0
+        }]
+      }, options);
+    }
+
+    function renderChart(canvasId, type, data, options) {
+      const ctx = document.getElementById(canvasId);
+      if (!ctx) return;
+      if (charts[canvasId]) {
+        charts[canvasId].destroy();
+      }
+      charts[canvasId] = new Chart(ctx, { type, data, options });
+    }
+
+    // 7. SPREADSHEET TABLE & INLINE EDITING
+    function setViewMode(mode) {
+      viewMode = mode;
+      const btnCode = document.getElementById("view-mode-code");
+      const btnLabel = document.getElementById("view-mode-label");
+      if (mode === "code") {
+        btnCode.className = "flex-1 py-1 text-xs font-semibold rounded-lg bg-white text-shopee-600 shadow-sm transition";
+        btnLabel.className = "flex-1 py-1 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition";
+      } else {
+        btnLabel.className = "flex-1 py-1 text-xs font-semibold rounded-lg bg-white text-shopee-600 shadow-sm transition";
+        btnCode.className = "flex-1 py-1 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition";
+      }
+      renderTable();
+    }
+
+    function getFilteredRespondents() {
+      const search = document.getElementById("filter-search").value.trim().toLowerCase();
+      const jk = document.getElementById("filter-jk").value;
+      const usia = document.getElementById("filter-usia").value;
+      const pekerjaan = document.getElementById("filter-pekerjaan").value;
+
+      return respondents
+        .map((r, originalIndex) => ({ r, originalIndex }))
+        .filter(({ r }) => {
+          if (search && !String(r.No).toLowerCase().includes(search)) return false;
+          if (jk && String(r.JK) !== jk) return false;
+          if (usia && String(r.Usia) !== usia) return false;
+          if (pekerjaan && String(r.Pekerjaan) !== pekerjaan) return false;
+          return true;
+        });
+    }
+
+    function renderTable() {
+      const thead = document.getElementById("table-head-row");
+      const tbody = document.getElementById("table-body");
+
+      // Build Header
+      thead.innerHTML = `
+        <th class="px-3 py-3 font-bold sticky left-0 bg-slate-900 z-30 border-r border-slate-700">Aksi</th>
+        ${INITIAL_DATA.cols.map(col => `<th class="px-2.5 py-3 font-bold whitespace-nowrap text-center">${col}</th>`).join("")}
+      `;
+
+      const filtered = getFilteredRespondents();
+      document.getElementById("table-info-text").textContent = `Menampilkan ${filtered.length} dari ${respondents.length} responden`;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="${INITIAL_DATA.cols.length + 1}" class="px-4 py-8 text-center text-slate-500">
+              Tidak ada data responden yang cocok dengan filter pencarian.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(({ r, originalIndex }) => {
+        const cellsHtml = INITIAL_DATA.cols.map(col => {
+          const val = r[col];
+          if (col === "No") {
+            return `<td class="px-2.5 py-2 font-bold text-center text-slate-900 bg-slate-50/80">${val}</td>`;
+          }
+
+          let displayVal = val;
+          if (viewMode === "label") {
+            if (LABELS[col]) displayVal = LABELS[col][val] || val;
+            else displayVal = `${val} (${LABELS.Likert[val] || ""})`;
+          }
+
+          // Color badge hint for Likert scores
+          let cellStyle = "text-slate-700";
+          if (!LABELS[col]) {
+            if (val == 5) cellStyle = "text-emerald-700 font-semibold bg-emerald-50/40";
+            else if (val == 4) cellStyle = "text-blue-700 font-medium";
+            else if (val <= 2) cellStyle = "text-rose-600 font-semibold bg-rose-50/40";
+          }
+
+          return `
+            <td onclick="activateInlineEdit(this, ${originalIndex}, '${col}')"
+                class="px-2.5 py-2 text-center whitespace-nowrap cursor-pointer hover:bg-shopee-50 transition ${cellStyle}"
+                title="Klik untuk edit cepat kolom ${col}">
+              ${displayVal}
+            </td>
+          `;
+        }).join("");
+
+        return `
+          <tr class="hover:bg-slate-50/90 transition">
+            <td class="px-2.5 py-2 sticky left-0 bg-white border-r border-slate-200 z-10 whitespace-nowrap">
+              <div class="flex items-center gap-1">
+                <button onclick="openEditModal(${originalIndex})" class="px-2 py-1 rounded-lg bg-shopee-50 hover:bg-shopee-500 text-shopee-600 hover:text-white font-semibold text-[11px] transition" title="Edit Form Lengkap">
+                  Edit Form
+                </button>
+                <button onclick="confirmDeleteRespondent(${originalIndex})" class="p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="Hapus Responden">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                </button>
+              </div>
+            </td>
+            ${cellsHtml}
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function activateInlineEdit(tdElement, rowIndex, colKey) {
+      if (tdElement.querySelector("select")) return;
+      const currentVal = respondents[rowIndex][colKey];
+
+      let optionsObj = LABELS[colKey] ? LABELS[colKey] : {
+        1: "1 - Sangat Tidak Setuju",
+        2: "2 - Tidak Setuju",
+        3: "3 - Netral",
+        4: "4 - Setuju",
+        5: "5 - Sangat Setuju"
+      };
+
+      const select = document.createElement("select");
+      select.className = "rounded-lg border border-shopee-500 bg-white px-1.5 py-1 text-xs font-semibold text-slate-900 shadow-sm outline-none";
+
+      Object.entries(optionsObj).forEach(([k, text]) => {
+        const opt = document.createElement("option");
+        opt.value = k;
+        opt.textContent = viewMode === "code" ? `${k} (${text.replace(/^\d+\s*-\s*/, "")})` : text;
+        if (String(k) === String(currentVal)) opt.selected = true;
+        select.appendChild(opt);
+      });
+
+      const commitChange = () => {
+        const newVal = Number(select.value);
+        respondents[rowIndex][colKey] = newVal;
+        saveData();
+        renderTable();
+        showToast(`Responden #${respondents[rowIndex].No} (${colKey}) diubah menjadi ${newVal}`);
+      };
+
+      select.addEventListener("change", commitChange);
+      select.addEventListener("blur", () => renderTable());
+
+      tdElement.innerHTML = "";
+      tdElement.appendChild(select);
+      select.focus();
+    }
+
+    function reNumberRespondents() {
+      respondents.forEach((r, idx) => {
+        r.No = idx + 1;
+      });
+      saveData();
+      renderTable();
+      showToast(`Nomor responden diurutkan ulang dari 1 sampai ${respondents.length}`);
+    }
+
+    // 8. FULL MODAL EDITOR (EDIT SINGLE RESPONDENT)
+    function openEditModal(index) {
+      if (index === null || index === undefined || index < 0 || !respondents[index]) return;
+      const modal = document.getElementById("edit-modal");
+      document.getElementById("modal-edit-index").value = index;
+
+      const target = respondents[index];
+
+      document.getElementById("edit-modal-title").textContent = `Edit Lengkap Jawaban Responden #${target.No}`;
+
+      document.getElementById("modal-no").value = target.No;
+      document.getElementById("modal-saringan1").value = target.saringan1 || "Ya";
+      document.getElementById("modal-saringan2").value = target.saringan2 || "Ya";
+
+      // Demographics dropdowns
+      const demoGrid = document.getElementById("modal-demographics-grid");
+      demoGrid.innerHTML = DEMO_FIELDS.map(f => `
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">${f.label} (${f.key})</label>
+          <select id="modal-field-${f.key}" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs focus:border-shopee-500 outline-none">
+            ${Object.entries(f.options).map(([val, lbl]) => `
+              <option value="${val}" ${String(target[f.key]) === String(val) ? "selected" : ""}>${val} - ${lbl}</option>
+            `).join("")}
+          </select>
+        </div>
+      `).join("");
+
+      // Likert radio pills
+      const likertList = document.getElementById("modal-likert-list");
+      likertList.innerHTML = DIMENSIONS.map(dim => `
+        <div class="border border-slate-200 rounded-xl p-4 space-y-3">
+          <h5 class="text-xs font-bold text-slate-800 border-b border-slate-100 pb-2">${dim.name} (${dim.code})</h5>
+          ${dim.items.map(it => `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-1">
+              <span class="text-xs text-slate-700"><strong class="text-shopee-600">${it.code}:</strong> ${it.text}</span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${[1, 2, 3, 4, 5].map(score => `
+                  <label class="cursor-pointer">
+                    <input type="radio" name="modal-likert-${it.code}" value="${score}" ${Number(target[it.code]) === score ? "checked" : ""} class="peer sr-only" />
+                    <span class="w-8 h-8 rounded-lg border border-slate-300 peer-checked:bg-shopee-500 peer-checked:border-shopee-500 peer-checked:text-white flex items-center justify-center text-xs font-bold text-slate-600 hover:bg-slate-100 transition">
+                      ${score}
+                    </span>
+                  </label>
+                `).join("")}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `).join("");
+
+      modal.classList.remove("hidden");
+    }
+
+    function quickFillModalLikert(score) {
+      ALL_LIKERT_ITEMS.forEach(it => {
+        const radio = document.querySelector(`input[name="modal-likert-${it.code}"][value="${score}"]`);
+        if (radio) radio.checked = true;
+      });
+    }
+
+    function closeEditModal() {
+      document.getElementById("edit-modal").classList.add("hidden");
+    }
+
+    function saveRespondentModal(e) {
+      e.preventDefault();
+      const idx = Number(document.getElementById("modal-edit-index").value);
+      if (idx < 0 || !respondents[idx]) return;
+
+      const record = {
+        No: Number(document.getElementById("modal-no").value),
+        saringan1: document.getElementById("modal-saringan1").value,
+        saringan2: document.getElementById("modal-saringan2").value
+      };
+
+      DEMO_FIELDS.forEach(f => {
+        record[f.key] = Number(document.getElementById(`modal-field-${f.key}`).value);
+      });
+
+      ALL_LIKERT_ITEMS.forEach(it => {
+        const checked = document.querySelector(`input[name="modal-likert-${it.code}"]:checked`);
+        record[it.code] = checked ? Number(checked.value) : 3;
+      });
+
+      respondents[idx] = record;
+      showToast(`Data responden #${record.No} berhasil diperbarui!`);
+
+      saveData();
+      closeEditModal();
+      renderTable();
+      updateDashboard();
+    }
+
+    // 9. CONFIRMATION DIALOG (DELETE & RESET)
+    let pendingConfirmCallback = null;
+
+    function openConfirmModal(title, desc, btnLabel, callback) {
+      document.getElementById("confirm-modal-title").textContent = title;
+      document.getElementById("confirm-modal-desc").textContent = desc;
+      const btn = document.getElementById("confirm-modal-action-btn");
+      btn.textContent = btnLabel;
+      pendingConfirmCallback = callback;
+      btn.onclick = () => {
+        if (pendingConfirmCallback) pendingConfirmCallback();
+        closeConfirmModal();
+      };
+      document.getElementById("confirm-modal").classList.remove("hidden");
+    }
+
+    function closeConfirmModal() {
+      document.getElementById("confirm-modal").classList.add("hidden");
+      pendingConfirmCallback = null;
+    }
+
+    function confirmDeleteRespondent(index) {
+      const target = respondents[index];
+      openConfirmModal(
+        `Hapus Responden #${target.No}?`,
+        `Data jawaban responden #${target.No} akan dihapus dari tabel dan grafik akan otomatis disesuaikan.`,
+        "Hapus Data",
+        () => {
+          respondents.splice(index, 1);
+          saveData();
+          renderTable();
+          updateDashboard();
+          showToast(`Responden #${target.No} telah dihapus.`, "info");
+        }
+      );
+    }
+
+    function openResetConfirmModal() {
+      openConfirmModal(
+        "Reset ke 144 Data Awal?",
+        "Semua perubahan, tambahan responden, atau penghapusan yang Anda lakukan akan dihapus dan dikembalikan ke 144 data asli dari file Excel.",
+        "Ya, Reset Semua",
+        () => {
+          respondents = buildDefaultRespondents();
+          saveData();
+          renderTable();
+          updateDashboard();
+          showToast("Data berhasil dikembalikan ke 144 responden awal!");
+        }
+      );
+    }
+
+    // 11. PUBLIC SURVEY FORM (TAB 3)
+    function buildPublicFormUI() {
+      // Demographics
+      const demoContainer = document.getElementById("public-demographics-container");
+      demoContainer.innerHTML = DEMO_FIELDS.map((f, idx) => `
+        <div>
+          <p class="text-sm font-semibold text-slate-800 mb-2">${idx + 1}. ${f.label} <span class="text-shopee-500">*</span></p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${Object.entries(f.options).map(([val, lbl]) => `
+              <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-shopee-50/40 transition">
+                <input type="radio" name="pub_${f.key}" value="${val}" required class="text-shopee-500 focus:ring-shopee-500" />
+                <span class="text-xs sm:text-sm font-medium text-slate-700">${lbl}</span>
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      // Likert Sections
+      const likertContainer = document.getElementById("public-likert-container");
+      likertContainer.innerHTML = DIMENSIONS.map((dim, dIdx) => `
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5">
+          <div class="border-b border-slate-100 pb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-shopee-500">Bagian 3.${dIdx + 1}</span>
+            <h3 class="text-base font-bold text-slate-900">${dim.name} (${dim.code})</h3>
+            <p class="text-xs text-slate-500 mt-0.5">1 = Sangat Tidak Setuju • 2 = Tidak Setuju • 3 = Netral • 4 = Setuju • 5 = Sangat Setuju</p>
+          </div>
+
+          <div class="space-y-5">
+            ${dim.items.map(it => `
+              <div class="p-3.5 rounded-xl bg-slate-50/70 border border-slate-100 space-y-2.5">
+                <p class="text-sm font-medium text-slate-800"><span class="font-bold text-shopee-600">${it.code}.</span> ${it.text} <span class="text-shopee-500">*</span></p>
+                <div class="grid grid-cols-5 gap-2 pt-1">
+                  ${[1, 2, 3, 4, 5].map(score => `
+                    <label class="cursor-pointer text-center">
+                      <input type="radio" name="pub_${it.code}" value="${score}" required class="peer sr-only" />
+                      <div class="py-2 px-1 rounded-xl border border-slate-300 bg-white peer-checked:bg-shopee-500 peer-checked:border-shopee-500 peer-checked:text-white hover:bg-shopee-50 transition">
+                        <div class="text-sm font-bold">${score}</div>
+                        <div class="text-[10px] leading-tight mt-0.5 hidden sm:block opacity-90">${LABELS.Likert[score]}</div>
+                      </div>
+                    </label>
+                  `).join("")}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function checkPublicScreening() {
+      const s1 = document.querySelector('input[name="pub_saringan1"]:checked')?.value;
+      const s2 = document.querySelector('input[name="pub_saringan2"]:checked')?.value;
+      if (s1 === "Tidak" || s2 === "Tidak") {
+        document.getElementById("public-survey-form").classList.add("hidden");
+        document.getElementById("public-form-screened-out").classList.remove("hidden");
+      }
+    }
+
+    function resetPublicForm() {
+      document.getElementById("public-survey-form").reset();
+      document.getElementById("public-survey-form").classList.remove("hidden");
+      document.getElementById("public-form-success").classList.add("hidden");
+      document.getElementById("public-form-screened-out").classList.add("hidden");
+      updateHeaderBadge();
+    }
+
+    function handlePublicFormSubmit(e) {
+      e.preventDefault();
+      const s1 = document.querySelector('input[name="pub_saringan1"]:checked')?.value || "Ya";
+      const s2 = document.querySelector('input[name="pub_saringan2"]:checked')?.value || "Ya";
+      if (s1 === "Tidak" || s2 === "Tidak") {
+        checkPublicScreening();
+        return;
+      }
+
+      const maxNo = respondents.reduce((max, r) => Math.max(max, Number(r.No) || 0), 0);
+      const newRec = {
+        No: maxNo + 1,
+        saringan1: s1,
+        saringan2: s2
+      };
+
+      DEMO_FIELDS.forEach(f => {
+        const val = document.querySelector(`input[name="pub_${f.key}"]:checked`)?.value;
+        newRec[f.key] = Number(val);
+      });
+
+      ALL_LIKERT_ITEMS.forEach(it => {
+        const val = document.querySelector(`input[name="pub_${it.code}"]:checked`)?.value;
+        newRec[it.code] = Number(val);
+      });
+
+      respondents.push(newRec);
+      saveData();
+      updateDashboard();
+      renderTable();
+
+      const detailEl = document.getElementById("public-success-detail");
+      if (detailEl) {
+        detailEl.textContent = `Data responden #${newRec.No} berhasil disimpan. Total responden kini menjadi ${respondents.length} responden dan seluruh angka rata-rata serta grafik telah diperbarui.`;
+      }
+
+      document.getElementById("public-survey-form").classList.add("hidden");
+      document.getElementById("public-form-success").classList.remove("hidden");
+      showToast(`Terkirim! Total kini ${respondents.length} responden & statistik diperbarui.`);
+    }
+
+    // 11. EXPORT CSV
+    function exportCSV(mode) {
+      const headers = INITIAL_DATA.cols;
+      const lines = [headers.join(",")];
+
+      respondents.forEach(r => {
+        const row = headers.map(col => {
+          const val = r[col];
+          if (mode === "code" || col === "No") return val;
+          let text = LABELS[col] ? LABELS[col][val] : LABELS.Likert[val];
+          return `"${String(text || val).replace(/"/g, '""')}"`;
+        });
+        lines.push(row.join(","));
+      });
+
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `data_SPX_${respondents.length}_responden_${mode}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast(`File CSV (${respondents.length} responden) berhasil diunduh!`);
+    }
+
+    // 12. INITIALIZATION
+    window.addEventListener("DOMContentLoaded", () => {
+      loadData();
+      initItemSelector();
+      buildPublicFormUI();
+      updateHeaderBadge();
+      updateDashboard();
+      renderTable();
+    });
+  </script>
+</body>
+</html>
